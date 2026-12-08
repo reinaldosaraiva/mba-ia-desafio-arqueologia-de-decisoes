@@ -43,7 +43,18 @@ Registro cronológico de como a IA foi conduzida neste trabalho. É a fonte do `
 
 5. Aprovação do dono: desenho da opção A (fatos por git, motivo por rastro, IA só propõe), `plans/` em branch de trabalho e fork autorizado.
 6. Fork criado com `gh api -X POST repos/devfullcycle/mba-ia-desafio-arqueologia-de-decisoes/forks`; remote `fork` adicionado; `origin` continua no base. Branch `reentry/P001` criada a partir de `683762f`.
-7. `/master`: templates do MAS lidos; inventário mecânico de 25 paths (`git ls-files | awk -F/ '{print (NF==1) ? $0 : $1"/"}' | grep -v '^plans/' | sort -u`). O repo não tem `docs/rules/lessons-learned.md`, por isso nenhuma lição foi injetada.
+7. `/master`: templates do MAS lidos; inventário mecânico de 25 paths (`git ls-files | awk -F/ '{print (NF==1) ? $0 : $1"/"}' | grep -v '^plans/' | sort -u`). O repo não tem índice de lições em docs/rules, por isso nenhuma lição foi injetada.
+
+### Iteração 2 — 2026-12-08 — commit do plano e sessão S001
+
+8. Aprovação do dono ("yes"): plano, data-alvo `2026-12-15` e publicação da branch no fork.
+9. Commit do plano: `gitleaks git --staged` sem vazamentos; commit `cce6e69` na `reentry/P001`, com o trailer `Assisted-by: zai/glm-5.4`; `git push -u fork reentry/P001`.
+10. S001, linha de base: branch `reentry/P001`, `683762f` é ancestral, 163 commits, diff vazio contra o base, enunciado congelado idêntico ao `README.md` do base.
+11. Os sete rastros lidos com número de linha (`grep -n '' <arquivo>`), 700 linhas no total.
+12. Histórico exportado com `git log --reverse --format='%h %ad %an %s' --date=short 683762f` para `plans/state_historico_git.md`: 163 linhas, mais contagem por ano e por autor.
+13. Censo, método: percorri a lista dos 163 commits (hash, data, autor, assunto) e abri o `git show --stat` de quatro commits cujo assunto não dizia do que se tratava (`abd9fdd`, `7e10085`, `5b4aca3`, `69b2887`). Atribuí cada commit a um candidato (C01 a C26) ou a uma categoria de não candidato (N0 a N11). Um script em Python juntou esse mapa com o `git show --name-only` de cada commit e gerou as tabelas do censo, para que nenhum hash ou caminho seja digitado à mão.
+14. Checagem mecânica do censo: 163 hashes distintos, nenhum inválido; 87 caminhos distintos, nenhum inválido; os sete rastros citados. O script ficou em `plans/tools/checar_evidencias.py`. A primeira versão dele marcava como caminho tudo que estivesse entre crases com barra (nome de branch, slug do fork, arquivo futuro); refinei para só checar tokens cujo primeiro segmento é um arquivo ou pasta que já existiu no repo. Uma segunda rodada ainda acusava como problema os arquivos de `plans/` que existem no disco mas ainda não foram commitados; corrigi a ordem das checagens (caminho em `plans/` é conferido no disco, o resto no git). Testei com uma citação correta (passa), uma citação trocada, um hash inventado, um caminho inventado e um número de linha errado (os quatro falham).
+15. Contrato congelado, S002 escrita, quadro (`INDEX.md` e `CURRENT.md`) atualizado e checador de consistência do Reentry rodado.
 
 ## Despachos para modelos
 
@@ -61,4 +72,4 @@ Adaptei o modelo do `/master` (etapa 4c) em dois pontos: (1) a diretiva entrou c
 
 ## Erros da IA que eu peguei
 
-Nenhum registrado até aqui. Cada erro entra com a evidência que o denunciou e a correção feita.
+1. **Gerador do censo com o intervalo errado** (erro meu, pego por checagem mecânica). A primeira versão do gerador tirou o histórico do HEAD, que já tinha o meu commit do plano, em vez do intervalo até `683762f`. Evidência: a checagem de cobertura parou com "git log com 164 commits" e "sem classificacao: ['cce6e69']". Correção: fixei o intervalo em `683762f` e rodei de novo; a segunda execução fechou com 163 commits, 71 em candidatos e 92 em não candidatos.

@@ -2,7 +2,7 @@
 
 Este arquivo congela as invariantes da especificação de `P001 - Arqueologia de Decisões da Horalis`. Depois de congelado pela `P001-S001`, as sessões seguintes precisam implementá-las exatamente. Qualquer desvio exige emenda documentada, com a direção explícita do dono preservada nos resultados e no relato de `plans/CURRENT.md` (modo 2.x).
 
-**Frozen by:** `P001-S001` (rascunho do `/master` em 2026-12-08; congela no closeout da S001)
+**Frozen by:** `P001-S001` on 2026-12-08 (rascunho do `/master` na mesma data; §17 conferido contra o enunciado congelado e contra os sete rastros)
 **Authority:** Este arquivo prevalece sobre decisões ad hoc dos planos de sessão, a menos que o resultado da sessão documente uma emenda aprovada.
 
 ---
@@ -62,7 +62,7 @@ Consumes the existing schema.
 | Session | Consumes | Provides |
 |---------|----------|----------|
 | S001 | `contexto/LEIA-ME.md` — `tratem este material como **fonte**, não como verdade absoluta`; `docs/ARQUITETURA.md` — `O isolamento por schema existe por causa da LGPD.`; `docs/postmortems/2022-04-12-deploy-travado.md` — `Avaliar o modelo de multi-tenancy (responsável: Rafael)`; `contexto/atas/2019-04-02-kickoff-tecnico.md`; `contexto/atas/2022-05-20-reuniao-tenancy.md`; `contexto/emails/2022-05-03-dpo-criptografia.md`; `contexto/slack/arquitetura.md`; `contexto/slack/geral.md`; `plans/state_enunciado.md` — `# Arqueologia de Decisões: Reconstruindo o Porquê de um Legado com IA` | this contract (frozen); `plans/state_enunciado.md`; `plans/state_historico_git.md`; `plans/state_decisoes.md` (censo de candidatos com âncoras); `plans/P001-S001-results.md` |
-| S002 | S001: `plans/state_decisoes.md` (planned S001); `plans/state_historico_git.md` (planned S001); histórico do git e código, só leitura | `plans/state_decisoes.md` com a linha do tempo provada de cada candidato: primeiro registro, último commit, hashes, caminhos e ciclo de vida |
+| S002 | S001: `plans/state_decisoes.md`; `plans/state_historico_git.md`; histórico do git e código, só leitura | `plans/state_decisoes.md` com a linha do tempo provada de cada candidato: primeiro registro, último commit, hashes, caminhos e ciclo de vida |
 | S003 | S002: `plans/state_decisoes.md` (planned S002); `contexto/LEIA-ME.md`; `contexto/atas/2019-04-02-kickoff-tecnico.md`; `contexto/atas/2022-05-20-reuniao-tenancy.md`; `contexto/emails/2022-05-03-dpo-criptografia.md`; `contexto/slack/arquitetura.md`; `contexto/slack/geral.md`; `docs/ARQUITETURA.md`; `docs/postmortems/2022-04-12-deploy-travado.md` | `plans/state_decisoes.md` com motivo citado, divergências, Needs Input e a lista final de ADRs e de descartados |
 | S004 | S003: `plans/state_decisoes.md` (planned S003); `plans/state_enunciado.md`; `plans/tools/verificar_entrega.sh` (planned S004) | `docs/adrs/ADR-NNN-*.md` (de 8 a 16 ADRs); `plans/tools/verificar_entrega.sh` |
 | S005 | S004: `docs/adrs/` (ADRs entregues); `plans/state_enunciado.md` | `docs/adrs/README.md` |
