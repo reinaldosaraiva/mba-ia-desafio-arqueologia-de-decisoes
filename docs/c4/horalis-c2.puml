@@ -2,11 +2,12 @@
 !include <C4/C4_Container.puml>
 LAYOUT_WITH_LEGEND()
 title Horalis: containers (C2)
+caption Containers e versões segundo o docker-compose.yml do HEAD (ambiente de desenvolvimento). O balanceador e os serviços gerenciados de produção vêm do postmortem de 2022 e não estão no repositório.
 
 Person(equipe, "Equipe da clínica")
 
 System_Boundary(horalis, "Horalis") {
-  Container(balanceador, "Balanceador", "AWS ELB", "Infraestrutura da AWS: termina o HTTPS e distribui os pedidos entre as instâncias da aplicação")
+  Container(balanceador, "Balanceador", "AWS ELB", "Termina o HTTPS e distribui os pedidos entre as instâncias da aplicação. Fonte: postmortem de 2022; fora do repositório")
   Container(nginx, "Servidor web", "Nginx", "Serve os arquivos estáticos e repassa o PHP para a aplicação")
   Container(app, "Aplicação web", "PHP 8.2 com Laravel 10, PHP-FPM", "Painel em Blade e API REST /api/v1")
   Container(worker, "Worker de filas", "PHP 8.2, queue:work", "Processa as filas notificacoes e default; envia os lembretes")
