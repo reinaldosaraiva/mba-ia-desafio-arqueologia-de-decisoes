@@ -1,0 +1,47 @@
+# Current Kickoff
+
+This file is the stable single-line kickoff entry point for a fresh stateless session.
+
+**Mode boundary:** in journal 3.3 this file is generated from
+`plans/journal.jsonl` and must not be hand-edited. In legacy 2.x it is the
+manually maintained authoritative routing pointer. Este repo está no modo 2.x.
+
+## Use This Exact Kickoff
+
+```text
+Continue in stateless mode from plans/CURRENT.md
+```
+
+## Current Plan Pointer
+
+- Current master plan: `plans/P001.md`
+- Current executable session: `P001-S001`
+
+## Current Session Baseline
+
+For a fresh stateless session:
+
+1. read `plans/INDEX.md`
+2. read `plans/STATELESS-CONTRACT.md`
+3. read `plans/LOCKS.json`
+4. read as regras globais do dono (o repo não tem arquivo de instruções próprio)
+5. read `plans/P001.md`
+6. read `plans/P001-design-contract.md` (only sections relevant to the active session)
+7. read the predecessor results file when cascading authorship has just unblocked this round
+8. read the current executable session plan
+9. stop after reconstructing context unless the user explicitly asked to execute the session
+
+## Durable Narrative Location
+
+Em modo 2.x, este arquivo pode guardar notas curtas, que não substituem o quadro de estado.
+
+- Branch de trabalho: `reentry/P001` (guarda `plans/`). A `main` recebe só os commits das entregas.
+- Fork de entrega: `reinaldosaraiva/mba-ia-desafio-arqueologia-de-decisoes` (remote `fork`). O remote `origin` continua no repo base.
+- Diretiva congelada do dono: `plans/state_enunciado.md`. Registro do processo: `plans/state_processo.md`.
+- Nenhuma sessão fechada ainda.
+
+## Closeout Rule
+
+In journal 3.3, append `current-changed`; Reentry regenerates this file, and the
+closeout ends with `closeout-transaction-committed`. In legacy 2.x, update this
+file manually before closing the previous session.
