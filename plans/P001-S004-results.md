@@ -4,7 +4,7 @@
 **Date:** 2026-12-08
 **Status:** COMPLETE
 **Session:** P001-S004 - ADRs em formato MADR, com relações e checagem das evidências
-**Commit:** _as ADRs vão em commit próprio, só com docs/adrs; o hash dos dois commits entra aqui no closeout da S005_
+**Commit:** `7d20fb3` (docs(adrs): ADRs 001 a 016 reconstruídas das fontes) e `3ddec3f` (docs(plans): fecha a S004 e escreve a S005); as ferramentas entraram antes, em `fbaf408`
 **Reentry mode:** legacy-2.x
 
 ## Evidence Inventory (complete before drafting outcomes)

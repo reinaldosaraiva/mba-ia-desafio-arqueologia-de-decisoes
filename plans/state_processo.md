@@ -78,6 +78,13 @@ Registro cronológico de como a IA foi conduzida neste trabalho. É a fonte do `
 27. Validação cruzada com `mas-validate --validator subq --writer zai` (despacho D3): PASS sem P0, 8 achados de P2. Conferi cada um nas fontes: os 8 procediam; corrigi.
 28. Commits: ferramentas (`fbaf408`), ADRs e fechamento da sessão.
 
+### Iteração 6 — 2026-12-08 — sessão S005
+
+29. Autorização do dono ("si") para seguir com S005 e S006 e parar antes do push para a `main`.
+30. Escrevi o índice a partir dos metadados das ADRs: lista, linha do tempo, grafo Mermaid com 17 setas (uma por par de ADRs relacionadas) e a lista de descartados, com 11 decisões que ficaram fora pelos 3 Es e 5 mudanças discutidas no Slack que nunca foram decisão estrutural. Cada item com evidência.
+31. Estendi o verificador com o modo `indice`, que confere a lista e a linha do tempo contra os arquivos das ADRs e cada seta do grafo contra os metadados. Deixei prontos os modos `hld` e `c4` para a S006.
+32. Checagem: 12 citações literais e 27 hashes do índice conferidos; verificador sem falha; 17 setas para 17 pares. Commits do índice e do fechamento.
+
 ## Despachos para modelos
 
 | # | Início | Alias → provider::modelo | Para quê | Resultado | Tokens | Custo em US$ (reportado pelo launcher) |
