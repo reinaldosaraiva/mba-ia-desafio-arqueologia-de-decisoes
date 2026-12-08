@@ -47,6 +47,6 @@ Registradas em 2022, depois do incidente de 12 de abril:
 
 ## Evidências
 
-- Commits: `7a4da6a` (2019-05-08), `797ec44` (2019-05-10), `47031f4` (2019-05-17), `827b1b7` (2022-06-28, remoção do schema por clínica).
+- Commits: `3b304c1` (2019-05-06), `7a4da6a` (2019-05-08), `797ec44` (2019-05-10), `47031f4` (2019-05-17), `827b1b7` (2022-06-28, remoção do schema por clínica).
 - Arquivos: `app/Http/Middleware/DefinirSchemaTenant.php`, `app/Console/Commands/TenantsMigrate.php`, `app/Tenancy/GerenciadorSchemas.php` (os três removidos em `827b1b7`), `app/Models/Tenant.php`.
 - Rastros: `contexto/atas/2019-04-02-kickoff-tecnico.md` (linhas 55 a 62), `docs/ARQUITETURA.md` (linhas 23 a 37), `docs/postmortems/2022-04-12-deploy-travado.md` (linhas 11, 13 e 57).
