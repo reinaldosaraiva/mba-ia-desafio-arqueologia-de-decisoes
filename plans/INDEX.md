@@ -66,7 +66,7 @@ Verdict is separate from lifecycle status. Never use a composite status such as 
 
 | Plan | Status | Goal | Current Executable Session | Authoritative Files |
 |------|--------|------|----------------------------|---------------------|
-| P001 | ACTIVE | Reconstruir, sem inventar, as ADRs da Horalis (2019 a 2025) e o retrato do sistema de hoje | `P001-S006` | `plans/P001.md`, `plans/P001-S006.md` |
+| P001 | ACTIVE | Reconstruir, sem inventar, as ADRs da Horalis (2019 a 2025) e o retrato do sistema de hoje | `P001-S007` | `plans/P001.md`, `plans/P001-S007.md` |
 
 ## P001 Session Index
 
@@ -77,8 +77,8 @@ Verdict is separate from lifecycle status. Never use a composite status such as 
 | P001-S003 | COMPLETE | O porquê a partir dos rastros: motivos, divergências e Needs Input | `plans/P001.md`, `plans/P001-S003.md`, `plans/P001-S003-results.md` |
 | P001-S004 | COMPLETE | ADRs em formato MADR com relações e checagem das evidências | `plans/P001.md`, `plans/P001-S004.md`, `plans/P001-S004-results.md` |
 | P001-S005 | COMPLETE | Índice das ADRs: linha do tempo, grafo Mermaid e descartados | `plans/P001.md`, `plans/P001-S005.md`, `plans/P001-S005-results.md` |
-| P001-S006 | READY | HLD e C4 do HEAD, com os diagramas compilando | `plans/P001.md`, `plans/P001-S006.md` |
-| P001-S007 | PLANNED | README do processo, revisão final e entrega na main do fork | `plans/P001.md` |
+| P001-S006 | COMPLETE | HLD e C4 do HEAD, com os diagramas compilando | `plans/P001.md`, `plans/P001-S006.md`, `plans/P001-S006-results.md` |
+| P001-S007 | READY | README do processo, revisão final e entrega na main do fork | `plans/P001.md`, `plans/P001-S007.md` |
 
 `PLANNED` rows are allowed only as non-materialized narrative forecasts in the
 master plan. Legacy 2.x may keep a `PLANNED` row here while no session file exists.

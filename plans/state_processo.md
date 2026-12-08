@@ -85,6 +85,16 @@ Registro cronológico de como a IA foi conduzida neste trabalho. É a fonte do `
 31. Estendi o verificador com o modo `indice`, que confere a lista e a linha do tempo contra os arquivos das ADRs e cada seta do grafo contra os metadados. Deixei prontos os modos `hld` e `c4` para a S006.
 32. Checagem: 12 citações literais e 27 hashes do índice conferidos; verificador sem falha; 17 setas para 17 pares. Commits do índice e do fechamento.
 
+### Iteração 7 — 2026-12-08 — sessão S006
+
+33. Baseline: ADRs e índice sem falha no verificador.
+34. Li o HEAD: rotas, kernels de HTTP e de console, middleware, providers, tenancy, lembretes, job, comandos, anexos, criptografia, agenda, eventos, listeners, modelos, regra de CPF, tratamento de erros, `config/`, migrations, `docker-compose.yml`, Dockerfile, nginx, entrypoint, `phpunit.xml`, `composer.json` e os nomes de variáveis do `.env.example`. Para cada afirmação de produção, citei o postmortem de 2022 como fonte.
+35. Escrevi `docs/HLD.md` com as dez seções, links para as 13 ADRs em vigor, nove riscos lidos no código e uma seção separada de histórico.
+36. Baixei o PlantUML da release oficial. O padrão de nome que usei era largo demais e trouxe 25 jars (480 MB); apaguei 24 e ficou só `plantuml-1.2026.10.jar` (27 MB), guardado fora do repositório.
+37. Escrevi os três diagramas C4. O C2 não compilava: usei `InfrastructureNode`, que não existe na biblioteca C4 embutida no PlantUML (é extensão do projeto C4-PlantUML); troquei por um `Container` rotulado como infraestrutura. O C1 tinha um erro de digitação num nome de elemento, que o PlantUML aceita porque cria um elemento novo; peguei ao reler. Tirei do C2 a relação "paciente usa o app", que não tem tecnologia. Rodei o comando do avaliador: código 0. Gerei os três PNG em /tmp só para confirmar que o render fecha, sem conseguir olhar as imagens.
+38. Estendi o verificador com os modos `hld` e `c4`. Ele acusou a ADR-006 sem link no HLD (real; corrigi) e os links do HLD como quebrados (era o verificador que resolvia no diretório errado; corrigi o verificador).
+39. Commits do HLD com o C4 (`e4f8042`) e do fechamento. Neste último, o roteiro de comandos seguiu depois de um erro de edição do registro do processo e commitou com o quadro ainda desatualizado, com o checador de consistência falhando; o commit seguinte corrige o quadro.
+
 ## Despachos para modelos
 
 | # | Início | Alias → provider::modelo | Para quê | Resultado | Tokens | Custo em US$ (reportado pelo launcher) |
@@ -129,4 +139,8 @@ Escrevi o prompt do zero. Ele pede uma lista de decisões com sete campos (prime
 7. **Linha errada do LEIA-ME** (erro meu, pego pela mesma checagem). Na ADR-014, citei a nota "As pessoas falam de memória" como linha 16; é a linha 15. Correção: linha 15.
 8. **Nome de biblioteca entre crases tomado por caminho** (erro meu, pego pelo verificador da entrega). Na ADR-009, escrevi tymon/jwt-auth entre crases; o verificador tratou como caminho de arquivo e rejeitou, porque não existe no repositório. Evidência: "FALHA ADR-009 caminho existe no HEAD ou na main". Correção: sem crases. Um avaliador mecânico faria o mesmo.
 9. **Oito imprecisões minhas apontadas pelo validador cruzado.** Exemplos: uma frase sem citação na ADR-002; datas dadas como certas sem estar escritas na ADR-012; a remoção do canal de e-mail classificada como consequência na ADR-016. Evidência: os 8 achados de P2 do `mas-validate`, cada um conferido na fonte. Correção: as oito, listadas nos resultados da S004.
+10. **Nome de elemento errado no C1.** Escrevi `sentra` no lugar de `sentry`. O PlantUML não reclama, porque cria um elemento novo com aquele nome; teria saído um nó estranho no desenho. Evidência: a releitura do arquivo, antes de compilar. Correção: `sentry`.
+11. **Elemento que não existe na biblioteca.** Usei `InfrastructureNode` no C2. Evidência: `-checkonly` devolveu erro na linha 10; um teste isolado confirmou que a função não faz parte da biblioteca C4 do PlantUML. Correção: `Container` rotulado como infraestrutura.
+12. **Download largo demais.** Para pegar o PlantUML, usei um padrão de nome que casou com 25 jars (480 MB). Evidência: a listagem do diretório depois do download. Correção: apaguei os 24 que não precisava; ficou um só, de 27 MB.
+13. **Commit e push com o checador falhando.** No fechamento da S006, o roteiro de comandos não parou quando uma edição do registro do processo falhou por âncora errada, e commitou com o quadro ainda marcando a S007 como prevista, embora o arquivo dela já existisse. Evidência: "Failures: 1" do checador de consistência, impresso antes do commit. Correção: quadro e registro atualizados e commit novo; o roteiro agora para no primeiro erro.
 
