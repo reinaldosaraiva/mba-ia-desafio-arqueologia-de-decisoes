@@ -209,7 +209,8 @@ O que o código já não tem, para ninguém tratar como atual. Cada item tem a A
 |---|---|
 | Um schema PostgreSQL por clínica, com o middleware `DefinirSchemaTenant` e os comandos `tenants:migrate` e `tenants:criar` | Schema único com `tenant_id`: [ADR-014](adrs/ADR-014-schema-unico-com-tenant-id-e-escopo-global.md) |
 | Lembrete por e-mail enviado de forma síncrona pelo comando `lembretes:enviar` | Fila no Redis com worker: [ADR-005](adrs/ADR-005-fila-no-redis-com-worker-dedicado-para-os-lembretes.md) |
-| O canal de e-mail dos lembretes, a busca com Scout e Meilisearch e o serviço de mailhog no compose | WhatsApp como canal principal ([ADR-016](adrs/ADR-016-whatsapp-como-canal-principal-com-sms-de-fallback.md)); os outros dois não tiveram substituto |
+| O canal de e-mail dos lembretes: deixou de ser o canal padrão em 2020 e o código foi removido em 2023, sem fonte que comente a remoção | SMS pelo Twilio ([ADR-006](adrs/ADR-006-sms-pelo-twilio-como-canal-de-lembrete.md)); depois, WhatsApp como canal principal ([ADR-016](adrs/ADR-016-whatsapp-como-canal-principal-com-sms-de-fallback.md)) |
+| A busca com Scout e Meilisearch e o serviço de mailhog no compose | Não tiveram substituto |
 | Anexos no disco local do servidor | Armazenamento de objetos: [ADR-011](adrs/ADR-011-anexos-no-s3-com-url-temporaria.md) |
 | Sessão em arquivo | Sessão no Redis: [ADR-012](adrs/ADR-012-sessoes-no-redis.md) |
 | Produção numa única VPS, com deploy por script | Migração para a AWS: [ADR-010](adrs/ADR-010-migracao-da-vps-para-a-aws.md) |
