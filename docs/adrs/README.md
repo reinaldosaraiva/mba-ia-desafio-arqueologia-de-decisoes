@@ -1,6 +1,6 @@
 # Decisões de arquitetura da Horalis
 
-Porta de entrada das decisões arquiteturais da Horalis, reconstruídas em 2026 a partir do código, do histórico do git e dos rastros que sobraram (atas, e-mail, Slack, documento de arquitetura de 2019 e um postmortem). O histórico prova o que mudou e quando. O porquê só entra quando alguma fonte o diz; onde nenhuma fonte responde, a ADR traz a marcação **Needs Input** dizendo o que falta saber. Como o trabalho foi conduzido está no [README da raiz](../README.md).
+Porta de entrada das decisões arquiteturais da Horalis, reconstruídas em 2026 a partir do código, do histórico do git e dos rastros que sobraram (atas, e-mail, Slack, documento de arquitetura de 2019 e um postmortem). O histórico prova o que mudou e quando. O porquê só entra quando alguma fonte o diz; onde nenhuma fonte responde, a ADR traz a marcação **Needs Input** dizendo o que falta saber. Como o trabalho foi conduzido está no [README da raiz](../../README.md).
 
 ## Como usar
 
