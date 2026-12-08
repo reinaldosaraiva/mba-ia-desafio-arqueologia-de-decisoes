@@ -31,19 +31,19 @@ A S001 entregou o histórico do git exportado e o censo de candidatos com âncor
 1. `plans/state_historico_git.md`
 2. `plans/state_decisoes.md`
 3. `plans/tools/checar_evidencias.py`
-4. `plans/P001-S002.md`
+4. `plans/archive/P001-S002.md`
 
 ### Updated files
 
-1. `plans/P001-design-contract.md` - congelado; marcadores `(planned S001)` da linha da S002 resolvidos
-2. `plans/P001.md` - S001 COMPLETE, S002 READY, ponteiro para a S002
+1. `plans/archive/P001-design-contract.md` - congelado; marcadores `(planned S001)` da linha da S002 resolvidos
+2. `plans/archive/P001.md` - S001 COMPLETE, S002 READY, ponteiro para a S002
 3. `plans/INDEX.md` - quadro atualizado
 4. `plans/CURRENT.md` - ponteiro para a S002 e notas
 5. `plans/state_processo.md` - iteração 2 e primeiro erro registrado
 
 ### Cascading authorship triggered
 
-1. `plans/P001-S002.md` - status READY
+1. `plans/archive/P001-S002.md` - status READY
 
 ## What Passed
 
@@ -119,7 +119,7 @@ A S001 entregou o histórico do git exportado e o censo de candidatos com âncor
 
 1. wrote this file with verdict at top
 2. mapped verdict to canonical status: GO -> COMPLETE
-3. created `plans/P001-S002.md` (cascading authorship unlocked by GO)
+3. created `plans/archive/P001-S002.md` (cascading authorship unlocked by GO)
 4. journal 3.3: not applicable (legacy 2.x)
 5. legacy 2.x: updated the master-plan row, `plans/INDEX.md`, and `plans/CURRENT.md`
 6. validated consistency with `check_plans_consistency.sh`

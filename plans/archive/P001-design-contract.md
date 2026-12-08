@@ -11,11 +11,11 @@ Este arquivo congela as invariantes da especificação de `P001 - Arqueologia de
 
 | Artifact | Pattern | Example |
 |----------|---------|---------|
-| Master plan | `plans/P\d{3}\.md` | `plans/P001.md` |
-| Session plan | `plans/P\d{3}-S\d{3}\.md` | `plans/P001-S001.md` |
-| Session results | `plans/P\d{3}-S\d{3}-results\.md` | `plans/P001-S001-results.md` |
-| Session handoff | `plans/P\d{3}-S\d{3}-handoff\.md` | `plans/P001-S001-handoff.md` |
-| Design contract | `plans/P\d{3}-design-contract\.md` | `plans/P001-design-contract.md` |
+| Master plan | `plans/P\d{3}\.md` | `plans/archive/P001.md` |
+| Session plan | `plans/P\d{3}-S\d{3}\.md` | `plans/archive/P001-S001.md` |
+| Session results | `plans/P\d{3}-S\d{3}-results\.md` | `plans/archive/P001-S001-results.md` |
+| Session handoff | `plans/P\d{3}-S\d{3}-handoff\.md` | `plans/archive/P001-S001-handoff.md` |
+| Design contract | `plans/P\d{3}-design-contract\.md` | `plans/archive/P001-design-contract.md` |
 | State snapshot | `plans/state_<name>\.md` | `plans/state_decisoes.md` |
 
 **Rules:**
@@ -61,7 +61,7 @@ Consumes the existing schema.
 
 | Session | Consumes | Provides |
 |---------|----------|----------|
-| S001 | `contexto/LEIA-ME.md` — `tratem este material como **fonte**, não como verdade absoluta`; `docs/ARQUITETURA.md` — `O isolamento por schema existe por causa da LGPD.`; `docs/postmortems/2022-04-12-deploy-travado.md` — `Avaliar o modelo de multi-tenancy (responsável: Rafael)`; `contexto/atas/2019-04-02-kickoff-tecnico.md`; `contexto/atas/2022-05-20-reuniao-tenancy.md`; `contexto/emails/2022-05-03-dpo-criptografia.md`; `contexto/slack/arquitetura.md`; `contexto/slack/geral.md`; `plans/state_enunciado.md` — `# Arqueologia de Decisões: Reconstruindo o Porquê de um Legado com IA` | this contract (frozen); `plans/state_enunciado.md`; `plans/state_historico_git.md`; `plans/state_decisoes.md` (censo de candidatos com âncoras); `plans/P001-S001-results.md` |
+| S001 | `contexto/LEIA-ME.md` — `tratem este material como **fonte**, não como verdade absoluta`; `docs/ARQUITETURA.md` — `O isolamento por schema existe por causa da LGPD.`; `docs/postmortems/2022-04-12-deploy-travado.md` — `Avaliar o modelo de multi-tenancy (responsável: Rafael)`; `contexto/atas/2019-04-02-kickoff-tecnico.md`; `contexto/atas/2022-05-20-reuniao-tenancy.md`; `contexto/emails/2022-05-03-dpo-criptografia.md`; `contexto/slack/arquitetura.md`; `contexto/slack/geral.md`; `plans/state_enunciado.md` — `# Arqueologia de Decisões: Reconstruindo o Porquê de um Legado com IA` | this contract (frozen); `plans/state_enunciado.md`; `plans/state_historico_git.md`; `plans/state_decisoes.md` (censo de candidatos com âncoras); `plans/archive/P001-S001-results.md` |
 | S002 | S001: `plans/state_decisoes.md`; `plans/state_historico_git.md`; histórico do git e código, só leitura | `plans/state_decisoes.md` com a linha do tempo provada de cada candidato: primeiro registro, último commit, hashes, caminhos e ciclo de vida |
 | S003 | S002: `plans/state_decisoes.md`; `contexto/LEIA-ME.md`; `contexto/atas/2019-04-02-kickoff-tecnico.md`; `contexto/atas/2022-05-20-reuniao-tenancy.md`; `contexto/emails/2022-05-03-dpo-criptografia.md`; `contexto/slack/arquitetura.md`; `contexto/slack/geral.md`; `docs/ARQUITETURA.md`; `docs/postmortems/2022-04-12-deploy-travado.md` | `plans/state_decisoes.md` com motivo citado, divergências, Needs Input e a lista final de ADRs e de descartados |
 | S004 | S003: `plans/state_decisoes.md`; `plans/state_enunciado.md`; `plans/tools/verificar_entrega.sh` | `docs/adrs/ADR-NNN-*.md` (de 8 a 16 ADRs); `plans/tools/verificar_entrega.sh` |
@@ -82,8 +82,8 @@ Continue in stateless mode from plans/CURRENT.md
 ## 7. Authority Order (recap from STATELESS-CONTRACT)
 
 1. Modo 2.x (sem journal): `plans/INDEX.md` para status e `plans/CURRENT.md` para o ponteiro.
-2. `plans/P001.md` para o contexto do workstream e as previsões narrativas.
-3. `plans/P001-S00Y.md` para o escopo de execução ativa.
+2. `plans/archive/P001.md` para o contexto do workstream e as previsões narrativas.
+3. `plans/archive/P001-S00Y.md` para o escopo de execução ativa.
 4. Results, handoff e artefatos de estado como evidência.
 5. Este contrato de desenho como especificação congelada.
 6. Arquivos de instrução do projeto para regras globais.
@@ -152,4 +152,4 @@ Regras que toda sessão precisa obedecer. A S001 as valida contra as fontes ante
 - **R9 Papel da IA.** Nenhum modelo afirma fato. O quê e quando vêm do git. Modelo só propõe, e toda proposta é conferida contra a fonte antes de entrar.
 - **R10 Forma.** Português correto; status e marcações em inglês como no curso (`Proposed`, `Accepted`, `Rejected`, `Deprecated`, `Superseded`, `Needs Input`); datas em `AAAA-MM-DD`; sem emojis.
 
-Os portões de aceitação do plano são os da seção "Acceptance Gates" de `plans/P001.md`.
+Os portões de aceitação do plano são os da seção "Acceptance Gates" de `plans/archive/P001.md`.

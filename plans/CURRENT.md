@@ -14,38 +14,26 @@ Continue in stateless mode from plans/CURRENT.md
 
 ## Current Plan Pointer
 
-- Current master plan: `plans/P001.md`
-- Current executable session: `P001-S007`
+- Current master plan: none
+- Current executable session: none
 
 ## Current Session Baseline
 
-For a fresh stateless session:
+Não há sessão ativa. O único plano deste repositório, o P001, foi concluído e arquivado em 2026-12-08.
 
-1. read `plans/INDEX.md`
-2. read `plans/STATELESS-CONTRACT.md`
-3. read `plans/LOCKS.json`
-4. read as regras globais do dono (o repo não tem arquivo de instruções próprio)
-5. read `plans/P001.md`
-6. read `plans/P001-design-contract.md` (only sections relevant to the active session)
-7. read the predecessor results file, `plans/P001-S006-results.md`
-8. read the current executable session plan
-9. stop after reconstructing context unless the user explicitly asked to execute the session
+- Para entender o que foi entregue: `README.md` na `main` do fork.
+- Para retomar o plano arquivado: `plans/archive/P001.md`, depois `plans/archive/INDEX-P001.md`.
+- Registro de como o trabalho foi conduzido: `plans/state_processo.md`.
+- Mapa de candidatos, linha do tempo e porquê de cada decisão: `plans/state_decisoes.md`.
 
 ## Durable Narrative Location
 
 Em modo 2.x, este arquivo pode guardar notas curtas, que não substituem o quadro de estado.
 
-- Branch de trabalho: `reentry/P001` (guarda `plans/`). A `main` recebe só os commits das entregas.
-- Fork de entrega: `reinaldosaraiva/mba-ia-desafio-arqueologia-de-decisoes` (remote `fork`). O remote `origin` continua no repo base.
-- Diretiva congelada do dono: `plans/state_enunciado.md`. Registro do processo: `plans/state_processo.md`.
-- S001 (GO, `669773f`), S002 (PASS, `107dfff`) e S003 (PASS) fechadas em 2026-12-08. Censo, linha do tempo, porquê e lista final de 16 ADRs: `plans/state_decisoes.md` (a lista é a seção 2B).
-- S004, S005 e S006 (PASS) fecharam: ADRs, índice, HLD e C4 estão em `docs/`, só na branch de trabalho; a `main` ainda não tem nada. O push para a `main` depende de autorização do dono ("si", 2026-12-08, vale até antes do push).
-- O Jev esgotou a cota do trecho de S001 a S003.
-- Commits por sessão são feitos pelo agente sem parada (autorização do dono em 2026-12-08). Paradas previstas: no fim da S003, antes da escrita das ADRs, e antes de qualquer push para a `main`.
-- Estado do trabalho em cada sessão: `plans/state_decisoes.md`. Checagem mecânica de hashes e caminhos: `python3 plans/tools/checar_evidencias.py <arquivo>`.
+- Entrega: `main` do fork `reinaldosaraiva/mba-ia-desafio-arqueologia-de-decisoes` em `1f930a6`, com só as quatro superfícies permitidas pelo enunciado.
+- Branch de trabalho: `reentry/P001`, com `plans/` inteiro.
+- Jev: uma chamada feita em toda a obra (J1); nenhuma pendente.
 
 ## Closeout Rule
 
-In journal 3.3, append `current-changed`; Reentry regenerates this file, and the
-closeout ends with `closeout-transaction-committed`. In legacy 2.x, update this
-file manually before closing the previous session.
+In legacy 2.x, update this file manually before closing the previous session.

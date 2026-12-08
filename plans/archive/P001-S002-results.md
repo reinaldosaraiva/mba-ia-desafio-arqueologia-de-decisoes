@@ -27,20 +27,20 @@ A S002 fechou a linha do tempo dos 26 candidatos com evidência por comando: pri
 
 ### New files
 
-1. `plans/P001-S003.md`
+1. `plans/archive/P001-S003.md`
 
 ### Updated files
 
 1. `plans/state_decisoes.md` - seção 2A, linha do tempo provada e resumo das relações
-2. `plans/P001-S001-results.md` - hash do commit da S001 registrado
-3. `plans/P001-design-contract.md` - marcador `(planned S002)` da linha da S003 resolvido
+2. `plans/archive/P001-S001-results.md` - hash do commit da S001 registrado
+3. `plans/archive/P001-design-contract.md` - marcador `(planned S002)` da linha da S003 resolvido
 4. `plans/tools/checar_evidencias.py` - superfícies de entrega conferidas no disco
-5. `plans/P001.md`, `plans/INDEX.md`, `plans/CURRENT.md` - quadro atualizado
+5. `plans/archive/P001.md`, `plans/INDEX.md`, `plans/CURRENT.md` - quadro atualizado
 6. `plans/state_processo.md` - iteração 3
 
 ### Cascading authorship triggered
 
-1. `plans/P001-S003.md` - status READY
+1. `plans/archive/P001-S003.md` - status READY
 
 ## What Passed
 
@@ -96,7 +96,7 @@ A S002 fechou a linha do tempo dos 26 candidatos com evidência por comando: pri
 
 1. wrote this file with verdict at top
 2. mapped verdict to canonical status: PASS -> COMPLETE
-3. created `plans/P001-S003.md` (cascading authorship unlocked by PASS)
+3. created `plans/archive/P001-S003.md` (cascading authorship unlocked by PASS)
 4. journal 3.3: not applicable (legacy 2.x)
 5. legacy 2.x: updated the master-plan row, `plans/INDEX.md`, and `plans/CURRENT.md`
 6. validated consistency with `check_plans_consistency.sh`

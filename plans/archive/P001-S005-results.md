@@ -26,18 +26,18 @@ A S005 escreveu `docs/adrs/README.md`: a lista das 16 ADRs, a linha do tempo, o 
 ### New files
 
 1. `docs/adrs/README.md`
-2. `plans/P001-S006.md`
+2. `plans/archive/P001-S006.md`
 
 ### Updated files
 
 1. `plans/tools/verificar_entrega.py` - modo `indice`, e modos `hld` e `c4` já preparados para a S006
-2. `plans/P001-S004-results.md` - hashes dos commits da S004 registrados
-3. `plans/P001.md`, `plans/INDEX.md`, `plans/CURRENT.md` - quadro atualizado
+2. `plans/archive/P001-S004-results.md` - hashes dos commits da S004 registrados
+3. `plans/archive/P001.md`, `plans/INDEX.md`, `plans/CURRENT.md` - quadro atualizado
 4. `plans/state_processo.md` - iteração 6
 
 ### Cascading authorship triggered
 
-1. `plans/P001-S006.md` - status READY
+1. `plans/archive/P001-S006.md` - status READY
 
 ## What Passed
 
@@ -89,7 +89,7 @@ A S005 escreveu `docs/adrs/README.md`: a lista das 16 ADRs, a linha do tempo, o 
 
 1. wrote this file with verdict at top
 2. mapped verdict to canonical status: PASS -> COMPLETE
-3. created `plans/P001-S006.md` (cascading authorship unlocked by PASS)
+3. created `plans/archive/P001-S006.md` (cascading authorship unlocked by PASS)
 4. journal 3.3: not applicable (legacy 2.x)
 5. legacy 2.x: updated the master-plan row, `plans/INDEX.md`, and `plans/CURRENT.md`
 6. validated consistency with `check_plans_consistency.sh`

@@ -4,7 +4,7 @@
 **Date:** 2026-12-08
 **Status:** COMPLETE
 **Session:** P001-S006 - HLD e C4 do estado atual, com os diagramas compilando
-**Commit:** _o HLD e o C4 vão em commit próprio; os hashes entram aqui no closeout da S007_
+**Commit:** `e4f8042` (docs: HLD do estado atual e diagramas C4 dos níveis 1 a 3) e, no fechamento, `63440f1` e `49cd75c`
 **Reentry mode:** legacy-2.x
 
 ## Evidence Inventory (complete before drafting outcomes)
@@ -30,17 +30,17 @@ A S006 escreveu `docs/HLD.md` e os três diagramas C4 do HEAD, conferidos no có
 2. `docs/c4/horalis-c1.puml`
 3. `docs/c4/horalis-c2.puml`
 4. `docs/c4/horalis-c3.puml`
-5. `plans/P001-S007.md`
+5. `plans/archive/P001-S007.md`
 
 ### Updated files
 
 1. `plans/tools/verificar_entrega.py` - modos `hld` e `c4`: links, mecanismos extintos, elementos obrigatórios, tecnologia em cada relação do C2 e `-checkonly`
-2. `plans/P001.md`, `plans/INDEX.md`, `plans/CURRENT.md` - quadro atualizado
+2. `plans/archive/P001.md`, `plans/INDEX.md`, `plans/CURRENT.md` - quadro atualizado
 3. `plans/state_processo.md` - iteração 7
 
 ### Cascading authorship triggered
 
-1. `plans/P001-S007.md` - status READY
+1. `plans/archive/P001-S007.md` - status READY
 
 ## What Passed
 
@@ -99,7 +99,7 @@ A S006 escreveu `docs/HLD.md` e os três diagramas C4 do HEAD, conferidos no có
 
 1. wrote this file with verdict at top
 2. mapped verdict to canonical status: PASS -> COMPLETE
-3. created `plans/P001-S007.md` (cascading authorship unlocked by PASS)
+3. created `plans/archive/P001-S007.md` (cascading authorship unlocked by PASS)
 4. journal 3.3: not applicable (legacy 2.x)
 5. legacy 2.x: updated the master-plan row, `plans/INDEX.md`, and `plans/CURRENT.md`
 6. validated consistency with `check_plans_consistency.sh`

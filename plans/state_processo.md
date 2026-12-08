@@ -95,6 +95,16 @@ Registro cronológico de como a IA foi conduzida neste trabalho. É a fonte do `
 38. Estendi o verificador com os modos `hld` e `c4`. Ele acusou a ADR-006 sem link no HLD (real; corrigi) e os links do HLD como quebrados (era o verificador que resolvia no diretório errado; corrigi o verificador).
 39. Commits do HLD com o C4 (`e4f8042`) e do fechamento. Neste último, o roteiro de comandos seguiu depois de um erro de edição do registro do processo e commitou com o quadro ainda desatualizado, com o checador de consistência falhando; o commit seguinte corrige o quadro.
 
+### Iteração 8 — 2026-12-08 — sessão S007
+
+40. Autorização do dono ("Y") para a S007 inteira, inclusive o push.
+41. Escrevi o README da raiz a partir deste registro. Os dois blocos de prompt foram copiados por comando dos arquivos guardados; um trecho do enunciado foi omitido e marcado como tal.
+42. Meu verificador de links achou um link quebrado no índice: resolvia para docs/README.md, que não existe, em vez do README da raiz. Corrigido.
+43. Montei a `main` local com cherry-pick dos commits de entrega. As duas restrições do enunciado passaram, e a entrega na `main` ficou idêntica à da branch de trabalho.
+44. Validação cruzada da entrega inteira (D4): PASS sem P0 nem P1, três P2. Conferi os três nas fontes: procediam; corrigi e validei de novo (D5): PASS sem P0 nem P1, três P2 novos, também procedentes; corrigi.
+45. Duas tentativas de validar o estado final (D6 com SubQ, D6b com DeepSeek pela Alibaba) falharam por erro do provedor, sem veredito. O estado publicado difere do validado em D5 só pelos três ajustes de P2, todos conferidos por comando.
+46. Push da `main` para o fork (`683762f..1f930a6`), com as restrições conferidas na hora. O plano foi fechado e arquivado.
+
 ## Despachos para modelos
 
 | # | Início | Alias → provider::modelo | Para quê | Resultado | Tokens | Custo em US$ (reportado pelo launcher) |
@@ -103,6 +113,10 @@ Registro cronológico de como a IA foi conduzida neste trabalho. É a fonte do `
 | D2 | 2026-12-08 13:28:21 | `subq` → `subq::subq-savant-1.4` | Passe independente de decisões (prompt P2) | SUCCESS em 5 min 59 s | 65.494 | 0,02210 |
 | J1 | 2026-12-08 13:40:53 | Jev `jev-1.13.0` pelo `mas-harness` do release `jev-77bd4bed8402` | Consulta consultiva sobre o motivo da unificação | `supported`, confiança 0,99, 1 chamada | 1.216 de entrada, 54 de saída | não reportado pelo CLI |
 | D3 | 2026-12-08 14:43:39 | `subq` → `subq::subq-savant-1.4` (por `mas-validate`) | Validação cruzada das 16 ADRs | PASS sem P0, 8 de P2, em 3 min 22 s | 32.253 | 0,00895 |
+| D4 | 2026-12-08 17:00:45 | `subq` → `subq::subq-savant-1.4` (por `mas-validate`) | Validação cruzada da entrega inteira na `main`, antes do push | PASS sem P0 nem P1, 3 de P2, em 4 min 19 s | 56.230 | 0,01056 |
+| D5 | 2026-12-08 17:06:36 | `subq` → `subq::subq-savant-1.4` (por `mas-validate`) | Segunda validação, depois dos ajustes | PASS sem P0 nem P1, 3 de P2, em 6 min 28 s | 63.534 | 0,01420 |
+| D6 | 2026-12-08 17:14:26 | `subq` → `subq::subq-savant-1.4` (por `mas-validate`) | Terceira validação, do estado final | erro do provedor após 10 min, sem veredito | não reportado | não reportado |
+| D6b | 2026-12-08 17:24:41 | `deepseek-alibaba` → `alibaba::deepseek-v4-pro` (por `mas-validate`) | Idem, com o outro validador aceito | erro do provedor em 5 s, sem veredito | não reportado | não reportado |
 
 ## Jev
 
@@ -112,7 +126,7 @@ Registro cronológico de como a IA foi conduzida neste trabalho. É a fonte do `
 - Consumo feito: 1 chamada, em 2026-12-08 13:40:53. `request_sha256` `a520594217df1d622eac45eb12c750a97abeab09ded928c1b0f1d543201656b2`; recibos em `~/.cache/mas/jev-runs/p001-s003/run-001/` (`receipts.jsonl` e `report.json`); 1.216 tokens de entrada, 54 de saída; orçamento nominal de 12.000, sem estouro.
 - Parecer: `supported`, confiança 0,99. É consultivo. A decisão de adotar a ata é minha, com os motivos na seção 2B do censo, e conferi o trecho antes.
 - Cota do trecho esgotada: nenhuma outra chamada ao Jev até nova autorização do dono.
-- S004: nenhuma chamada. A cota do trecho autorizado foi consumida em J1, e não está claro se a aprovação da lista abre rodada nova; por isso fiquei sem chamar.
+- S004 a S007: nenhuma chamada. A cota do trecho autorizado foi consumida em J1, e não estava claro se as aprovações seguintes abriam rodada nova; por isso fiquei sem chamar.
 
 ## Prompts
 
@@ -142,5 +156,8 @@ Escrevi o prompt do zero. Ele pede uma lista de decisões com sete campos (prime
 10. **Nome de elemento errado no C1.** Escrevi `sentra` no lugar de `sentry`. O PlantUML não reclama, porque cria um elemento novo com aquele nome; teria saído um nó estranho no desenho. Evidência: a releitura do arquivo, antes de compilar. Correção: `sentry`.
 11. **Elemento que não existe na biblioteca.** Usei `InfrastructureNode` no C2. Evidência: `-checkonly` devolveu erro na linha 10; um teste isolado confirmou que a função não faz parte da biblioteca C4 do PlantUML. Correção: `Container` rotulado como infraestrutura.
 12. **Download largo demais.** Para pegar o PlantUML, usei um padrão de nome que casou com 25 jars (480 MB). Evidência: a listagem do diretório depois do download. Correção: apaguei os 24 que não precisava; ficou um só, de 27 MB.
+14. **Link quebrado no índice** (meu; pego pelo verificador, modo `links`). `docs/adrs/README.md` apontava para o README da raiz com `../README.md`, que resolve para docs/README.md, um arquivo que não existe. Evidência: "FALHA todo link relativo das entregas aponta para arquivo existente". Correção: `../../README.md`.
+15. **Três imprecisões finais (D4).** Um hash citado no corpo fora da lista de evidências na ADR-002; dois números de citações sem dizer que são de momentos diferentes; o balanceador desenhado sem aviso de fonte. Evidência: os três P2 de D4. Correção: as três; o verificador ganhou a regra do hash.
+16. **Uma inferência apresentada como fato e mais duas imprecisões (D5).** Escrevi "16 candidatos viraram ADR" quando são 15, um dos quais rendeu duas; pus "AWS ELB" como tecnologia do balanceador, o que nenhuma fonte diz (tirei de um padrão do esqueleto do framework); e atribuí o fim do canal de e-mail à ADR errada. Evidência: os três P2 de D5. Correção: as três. O segundo caso é o mais grave da lista: parececido com fonte, não era.
 13. **Commit e push com o checador falhando.** No fechamento da S006, o roteiro de comandos não parou quando uma edição do registro do processo falhou por âncora errada, e commitou com o quadro ainda marcando a S007 como prevista, embora o arquivo dela já existisse. Evidência: "Failures: 1" do checador de consistência, impresso antes do commit. Correção: quadro e registro atualizados e commit novo; o roteiro agora para no primeiro erro.
 

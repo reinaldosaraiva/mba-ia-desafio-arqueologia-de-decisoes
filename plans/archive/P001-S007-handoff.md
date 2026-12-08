@@ -77,17 +77,17 @@ O dono respondeu **Y** em 2026-12-08: a S007 roda inteira, inclusive o push para
 ## Safe Resume Order
 
 1. Detectar o modo: `plans/journal.jsonl` não existe, é o modo 2.x; `plans/INDEX.md` manda no status e `plans/CURRENT.md` no ponteiro (deve apontar para `P001-S007`).
-2. Ler `plans/P001-S007.md` e conferir a linha de base nos três itens acima.
+2. Ler `plans/archive/P001-S007.md` e conferir a linha de base nos três itens acima.
 3. Rodar `bash plans/tools/verificar_entrega.sh tudo` e esperar "falhas: 0".
 4. Só então perguntar Y ou P, se a resposta ainda não tiver chegado, e seguir o plano da S007.
 
 ## Files To Read On Resume
 
 1. `plans/CURRENT.md` e `plans/INDEX.md`
-2. `plans/P001.md` (os portões de aceite estão no fim)
+2. `plans/archive/P001.md` (os portões de aceite estão no fim)
 3. este handoff
-4. `plans/P001-S007.md`
-5. `plans/P001-S006-results.md`
+4. `plans/archive/P001-S007.md`
+5. `plans/archive/P001-S006-results.md`
 6. `plans/state_processo.md` (fonte do README do processo)
 7. `plans/state_prompt_verificador_cego.md` e `plans/state_prompt_passe_subq.md` (prompts verbatim)
 8. `plans/state_enunciado.md` (seção "README" e "Restrições")
@@ -105,6 +105,6 @@ O dono respondeu **Y** em 2026-12-08: a S007 roda inteira, inclusive o push para
 2. **Erros registrados** em `plans/state_processo.md`: os itens 3, 4 e 5 são do SubQ (rótulo de alternativa, motivo trocado, commit ignorado); os itens 1, 2, 6 a 13 são meus. Todos têm evidência e correção.
 3. **Revisão final.** `mas-validate --validator subq --writer zai` sobre a entrega inteira; `gitleaks` antes de cada commit; dispor cada achado nos resultados.
 4. **Montagem da `main`.** Na `main` local, cherry-pick de `7d20fb3`, `f7f01b8`, `e4f8042` e do commit do README. Conferir: `git merge-base --is-ancestor 683762f main` com código 0; `git diff --stat 683762f main -- . ':!docs/adrs' ':!docs/HLD.md' ':!docs/c4' ':!README.md'` vazio; `git diff --stat main reentry/P001 -- docs/adrs docs/HLD.md docs/c4 README.md` vazio. Só então `git push fork main`.
-5. **Fechamento.** `plans/P001.md` passa a COMPLETE e as sessões fechadas vão para `plans/archive/`, pela regra do plano.
+5. **Fechamento.** `plans/archive/P001.md` passa a COMPLETE e as sessões fechadas vão para `plans/archive/`, pela regra do plano.
 6. **Riscos que continuam abertos e devem aparecer no README ou no fechamento:** a busca com Scout e Meilisearch ficou fora por "não estável" (se o avaliador a contar como decisão, perde-se 1 de cobertura); as datas de ADR-010 e ADR-015 são as mais frágeis; diagramas e Mermaid não foram vistos renderizados.
 7. **Regras do dono que valem para o chat e para os commits:** resposta curta, sem emoji, português com acento; Commits Convencionais com o trailer `Assisted-by: zai/glm-5.4`; nunca rodar Docker nem banco no MacBook; não fazer amend nem force push; ler a saída completa das checagens antes de commitar e parar o roteiro no primeiro erro.

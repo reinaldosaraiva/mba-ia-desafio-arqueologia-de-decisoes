@@ -29,19 +29,19 @@ A S003 fixou o porquê dos 26 candidatos com 133 citações literais conferidas 
 
 1. `plans/state_prompt_passe_subq.md`
 2. `plans/state_resposta_passe_subq.md` (resposta e comparação)
-3. `plans/P001-S004.md`
+3. `plans/archive/P001-S004.md`
 
 ### Updated files
 
 1. `plans/state_decisoes.md` - seção 2B: porquê, Needs Input, veredito pelos 3 Es, lista final e descartados
-2. `plans/P001-S002-results.md` - hash do commit da S002 registrado
-3. `plans/P001-design-contract.md` - marcador `(planned S003)` da linha da S004 resolvido
-4. `plans/P001.md`, `plans/INDEX.md`, `plans/CURRENT.md` - quadro atualizado
+2. `plans/archive/P001-S002-results.md` - hash do commit da S002 registrado
+3. `plans/archive/P001-design-contract.md` - marcador `(planned S003)` da linha da S004 resolvido
+4. `plans/archive/P001.md`, `plans/INDEX.md`, `plans/CURRENT.md` - quadro atualizado
 5. `plans/state_processo.md` - iteração 4, despachos D2 e J1, prompt P2 e erros 3 a 5
 
 ### Cascading authorship triggered
 
-1. `plans/P001-S004.md` - status READY
+1. `plans/archive/P001-S004.md` - status READY
 
 ## What Passed
 
@@ -107,7 +107,7 @@ Nenhuma nova nesta sessão. Vale a autorização "Y" de 2026-12-08, com a parada
 
 1. wrote this file with verdict at top
 2. mapped verdict to canonical status: PASS -> COMPLETE
-3. created `plans/P001-S004.md` (cascading authorship unlocked by PASS)
+3. created `plans/archive/P001-S004.md` (cascading authorship unlocked by PASS)
 4. journal 3.3: not applicable (legacy 2.x)
 5. legacy 2.x: updated the master-plan row, `plans/INDEX.md`, and `plans/CURRENT.md`
 6. validated consistency with `check_plans_consistency.sh`

@@ -42,20 +42,20 @@ A S004 escreveu as 16 ADRs em `docs/adrs/`, na branch de trabalho, com uma decis
 14. `docs/adrs/ADR-014-schema-unico-com-tenant-id-e-escopo-global.md`
 15. `docs/adrs/ADR-015-canal-whatsapp-pela-cloud-api-da-meta-sem-bsp.md`
 16. `docs/adrs/ADR-016-whatsapp-como-canal-principal-com-sms-de-fallback.md`
-17. `plans/P001-S005.md`
+17. `plans/archive/P001-S005.md`
 18. `plans/tools/verificar_entrega.sh`, `plans/tools/verificar_entrega.py`, `plans/tools/janelas.tsv`
 
 ### Updated files
 
 1. `plans/tools/checar_evidencias.py` - citações por caminho e linha, a forma usada nas ADRs
-2. `plans/P001-S003-results.md` - hash do commit da S003 registrado
-3. `plans/P001-design-contract.md` - marcador `(planned S004)` do verificador resolvido
-4. `plans/P001.md`, `plans/INDEX.md`, `plans/CURRENT.md` - quadro atualizado
+2. `plans/archive/P001-S003-results.md` - hash do commit da S003 registrado
+3. `plans/archive/P001-design-contract.md` - marcador `(planned S004)` do verificador resolvido
+4. `plans/archive/P001.md`, `plans/INDEX.md`, `plans/CURRENT.md` - quadro atualizado
 5. `plans/state_processo.md` - iteração 5, despacho D3 e erros 6 a 9
 
 ### Cascading authorship triggered
 
-1. `plans/P001-S005.md` - status READY
+1. `plans/archive/P001-S005.md` - status READY
 
 ## What Passed
 
@@ -143,7 +143,7 @@ Achados meus, pegos pelas minhas checagens:
 
 1. wrote this file with verdict at top
 2. mapped verdict to canonical status: PASS -> COMPLETE
-3. created `plans/P001-S005.md` (cascading authorship unlocked by PASS)
+3. created `plans/archive/P001-S005.md` (cascading authorship unlocked by PASS)
 4. journal 3.3: not applicable (legacy 2.x)
 5. legacy 2.x: updated the master-plan row, `plans/INDEX.md`, and `plans/CURRENT.md`
 6. validated consistency with `check_plans_consistency.sh`
