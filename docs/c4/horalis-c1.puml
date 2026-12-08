@@ -1,0 +1,28 @@
+@startuml horalis-c1
+!include <C4/C4_Context.puml>
+LAYOUT_WITH_LEGEND()
+title Horalis: contexto do sistema (C1)
+
+Person(equipe, "Equipe da clínica", "Recepção, profissional e administrador da clínica")
+Person(paciente, "Paciente", "Paciente de uma clínica parceira")
+Person(engenharia, "Equipe de engenharia da Horalis", "Opera o sistema e acompanha incidentes")
+
+System(horalis, "Horalis", "SaaS de agendamento para clínicas: painel, API do app e lembretes")
+
+System_Ext(app, "App do paciente", "Aplicativo mobile; não faz parte deste repositório")
+System_Ext(whatsapp, "WhatsApp Cloud API (Meta)", "Envio de mensagens por template aprovado")
+System_Ext(twilio, "Twilio", "Provedor de SMS")
+System_Ext(s3, "Armazenamento de objetos (S3)", "Guarda os anexos dos agendamentos")
+System_Ext(sentry, "Sentry", "Acompanhamento de erros")
+
+Rel(equipe, horalis, "Usa o painel e envia anexos", "HTTPS")
+Rel(equipe, s3, "Baixa anexo", "HTTPS, URL temporária")
+Rel(paciente, app, "Usa")
+Rel(app, horalis, "Obtém token, vê horários, marca, reagenda e cancela", "HTTPS, JSON em /api/v1")
+Rel(horalis, whatsapp, "Envia lembrete", "HTTPS")
+Rel(horalis, twilio, "Envia SMS de lembrete", "HTTPS")
+Rel(horalis, s3, "Grava anexos e gera URLs temporárias", "HTTPS, API S3")
+Rel(horalis, sentry, "Reporta erros", "HTTPS")
+Rel(engenharia, horalis, "Faz deploy, roda comandos e acompanha")
+Rel(engenharia, sentry, "Investiga erros")
+@enduml
