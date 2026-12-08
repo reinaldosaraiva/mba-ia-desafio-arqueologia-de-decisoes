@@ -151,6 +151,10 @@ def adrs(janelas):
         checa(len(hashes) >= 1, "ADR-%03d cita ao menos um hash" % n)
         ruins = [h for h in hashes if run("git", "cat-file", "-e", h + "^{commit}").returncode != 0]
         checa(not ruins, "ADR-%03d hashes existem no fork" % n, ", ".join(ruins))
+        corte = t.find("## Evidências")
+        if corte >= 0:
+            fora = sorted(set(HASH_RE.findall(t[:corte])) - set(HASH_RE.findall(t[corte:])))
+            checa(not fora, "ADR-%03d: todo hash do corpo está na lista de evidências" % n, ", ".join(fora))
         caminhos = [
             c for c in re.findall(r"`([^`\n]+)`", t)
             if CAMINHO_RE.fullmatch(c)
