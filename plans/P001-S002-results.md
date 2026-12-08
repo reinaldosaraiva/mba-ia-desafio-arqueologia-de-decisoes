@@ -4,7 +4,7 @@
 **Date:** 2026-12-08
 **Status:** COMPLETE
 **Session:** P001-S002 - Linha do tempo provada pelo git e pelo código
-**Commit:** _o hash entra aqui no closeout da S003: o commit que contém este arquivo não pode citar a si mesmo_
+**Commit:** `107dfff` (docs(plans): fecha a S002 com a linha do tempo provada)
 **Reentry mode:** legacy-2.x
 
 ## Evidence Inventory (complete before drafting outcomes)

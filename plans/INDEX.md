@@ -66,7 +66,7 @@ Verdict is separate from lifecycle status. Never use a composite status such as 
 
 | Plan | Status | Goal | Current Executable Session | Authoritative Files |
 |------|--------|------|----------------------------|---------------------|
-| P001 | ACTIVE | Reconstruir, sem inventar, as ADRs da Horalis (2019 a 2025) e o retrato do sistema de hoje | `P001-S003` | `plans/P001.md`, `plans/P001-S003.md` |
+| P001 | ACTIVE | Reconstruir, sem inventar, as ADRs da Horalis (2019 a 2025) e o retrato do sistema de hoje | `P001-S004` | `plans/P001.md`, `plans/P001-S004.md` |
 
 ## P001 Session Index
 
@@ -74,8 +74,8 @@ Verdict is separate from lifecycle status. Never use a composite status such as 
 |---------|--------|---------|---------------------|
 | P001-S001 | COMPLETE | Censo de candidatos com âncoras e contrato de desenho congelado | `plans/P001.md`, `plans/P001-S001.md`, `plans/P001-S001-results.md` |
 | P001-S002 | COMPLETE | Linha do tempo provada pelo git e pelo código | `plans/P001.md`, `plans/P001-S002.md`, `plans/P001-S002-results.md` |
-| P001-S003 | READY | O porquê a partir dos rastros: motivos, divergências e Needs Input | `plans/P001.md`, `plans/P001-S003.md` |
-| P001-S004 | PLANNED | ADRs em formato MADR com relações e checagem das evidências | `plans/P001.md` |
+| P001-S003 | COMPLETE | O porquê a partir dos rastros: motivos, divergências e Needs Input | `plans/P001.md`, `plans/P001-S003.md`, `plans/P001-S003-results.md` |
+| P001-S004 | READY | ADRs em formato MADR com relações e checagem das evidências | `plans/P001.md`, `plans/P001-S004.md` |
 | P001-S005 | PLANNED | Índice das ADRs: linha do tempo, grafo Mermaid e descartados | `plans/P001.md` |
 | P001-S006 | PLANNED | HLD e C4 do HEAD, com os diagramas compilando | `plans/P001.md` |
 | P001-S007 | PLANNED | README do processo, revisão final e entrega na main do fork | `plans/P001.md` |

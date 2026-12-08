@@ -602,6 +602,252 @@ Acrescentado na sessão `P001-S002`, em 2026-12-08. Cada linha abaixo foi confer
 | C11 | relaciona-se com | C01 | S1:82 | API em `routes/api.php`, no mesmo repositório |
 | C15 | dispara | C16 e C17 | S1:114-122 | commits de 2021-08-10 em diante |
 
+## 2B. Porquê, Needs Input e veredito pela regra dos 3 Es (S003)
+
+Acrescentado na sessão `P001-S003`, em 2026-12-08. Cada citação está no formato `SIGLA:linha — "texto literal"` e foi conferida por comando por `plans/tools/checar_evidencias.py`.
+
+**Regra dos 3 Es, como foi aplicada.** Uma decisão pede ADR quando as três condições valem:
+
+- **Estrutural:** molda a estrutura do sistema (componentes, dados, integrações, implantação).
+- **Evidente:** há registro de que foi uma decisão (discussão, "decidido" ou item de stack em ata ou documento), e não só um commit ou um padrão do framework.
+- **Estável:** vigorou por tempo relevante ou segue vigente. Experimento de semanas não conta.
+
+### C01 — Monolito Laravel com telas em Blade
+
+- **Veredito:** ADR-001, Accepted.
+- **Motivo registrado:** A1:38 — "o time (Rafael e Juliana) domina PHP e Laravel e já entregou projetos assim;"; A1:39 — "com três meses de prazo, não há espaço para aprender stack nova nem para manter dois projetos (API + front);"; A1:40 — "as telas do MVP são formulários e listagens, sem necessidade de interface muito dinâmica."
+- **Alternativas:** A1:42 — "back-end em Node com uma SPA em React."; descartada em A1:43 — "porque ninguém do time tem experiência real com essa combinação e o prazo do MVP não comporta a curva de aprendizado."
+- **Consequências registradas:** positiva, as do motivo (A1:38-40). Negativa prevista: A1:43 — "pode fazer sentido rever no futuro se houver app ou front mais rico, mas não agora."
+- **Needs Input:** consequências observadas depois de 2019 não estão registradas em nenhuma fonte.
+- **Data e relações:** 2019-04-01 (commits `c5c258b` e `92b00f0`, anteriores à ata). Relates to ADR-008.
+
+### C02 — Um schema PostgreSQL por clínica
+
+- **Veredito:** ADR-002, Superseded por ADR-014.
+- **Motivo registrado:** A1:55 — "ele recomendou que os dados de cada clínica fiquem isolados uns dos outros da forma mais forte que for viável, para que um erro de programação não exponha pacientes de uma clínica para outra."; D1:28 — "O isolamento por schema existe por causa da LGPD."; D1:28 — "Essa foi a orientação do advogado da empresa."
+- **Decisão:** A1:57 — "isolamento por **um schema por clínica** no banco".
+- **Alternativas:** A1:59 — "banco único com uma coluna `clinica_id` em cada tabela, filtrando por ela nas consultas."; A1:60 — "pelo risco de vazamento de dados entre clínicas: basta uma consulta sem o filtro para mostrar dados de outra clínica."
+- **Consequências registradas:** positiva: A1:60 — "Com schemas separados, uma consulta esquecida não enxerga outra clínica."; negativa, registrada depois: P1:57 — "O tempo total é a soma do tempo de cada schema, e cresce com o número de clínicas."; A2:17 — "durante o deploy existe um estado misto".
+- **Needs Input:** não há registro, de 2019, de avaliação do custo do modelo (migrations por schema, criação de clínica).
+- **Data e relações:** 2019-04-02 (A1:57). Superseded by ADR-014 (`827b1b7`).
+
+### C03 — Lembretes por e-mail de forma síncrona por comando agendado
+
+- **Veredito:** ADR-003, Superseded por ADR-005.
+- **Decisão registrada:** A1:50 — "Lembretes: comando agendado no cron (detalhes com a Juliana)."; A1:25 — "lembrete do atendimento para o paciente por e-mail;"
+- **Desenho:** D1:51 — "envia o e-mail na hora (de forma síncrona, pelo SMTP configurado no `.env`) e grava `lembrete_enviado_em`."
+- **Motivo registrado:** S1:8 — "por enquanto síncrono mesmo, são 3 clínicas" (dito em 2019-06-03, na entrega; é o único registro).
+- **Alternativas:** Needs Input. Nenhuma fonte registra alternativas de 2019 para o envio dos lembretes.
+- **Consequências registradas:** negativa: S1:13 — "o `lembretes:enviar` ontem às 18h levou 14 min pra rodar"; S1:14 — "como o cron chama a cada 10 min, a próxima execução começa antes da anterior acabar e as duas pegam os mesmos agendamentos"
+- **Data e relações:** 2019-04-02 (A1:50). Superseded by ADR-005 (`d79772d`).
+
+### C04 — Login da equipe com sessão em arquivo
+
+- **Veredito:** não pede ADR. Estrutural: sim (onde fica a sessão). Evidente: não. D1:59 — "A sessão é a padrão do Laravel, em arquivo" é um padrão do framework, e o `.env.example` do primeiro commit já trazia `SESSION_DRIVER=file`. Estável: sim, até 2021.
+- **Destino:** contexto da ADR-012.
+
+### C05 — Anexos no disco local
+
+- **Veredito:** não pede ADR. Estrutural: sim. Evidente: não: só a descrição de D1:55 — "Exames e documentos enviados pela recepção ficam no disco local do servidor", sem registro de decisão; é o disco padrão do framework. Estável: sim, de 2019 a 2021.
+- **Destino:** contexto da ADR-011.
+
+### C06 — Implantação numa VPS única
+
+- **Veredito:** ADR-004, Superseded por ADR-010.
+- **Decisão registrada:** A1:48 — "Hospedagem: uma VPS contratada pelo Rafael; ele cuida do servidor e dos backups."
+- **Desenho:** D1:63 — "Produção roda numa única VPS: nginx, PHP-FPM, PostgreSQL e o cron no mesmo servidor, com backup diário do banco feito pelo provedor."; D1:65 — "O deploy é feito com `scripts/deploy.sh`."
+- **Motivo:** Needs Input. Nenhuma fonte diz por que uma VPS única.
+- **Alternativas:** Needs Input.
+- **Consequências registradas:** negativa, registrada depois: S1:25 — "isso pesaria no Postgres, que já fica apertado na VPS de tarde"; S1:68 — "o disco da VPS tá em 85%"
+- **Nota:** o script de deploy foi removido em `cad4e26` e o deploy passou a ser feito por pipeline (P1:32 — "O deploy é feito pela pipeline"), sem registro de quando nem de por quê.
+- **Data e relações:** 2019-04-02 (A1:48). Superseded by ADR-010 (`cad4e26`; S1:105).
+
+### C07 — Sentry
+
+- **Veredito:** não pede ADR. Estrutural: em parte (observabilidade é transversal). Evidente: não: só o commit `2bc64ae`; nenhuma fonte registra a decisão. Estável: sim.
+
+### C08 — Fila no Redis com worker dedicado
+
+- **Veredito:** ADR-005, Accepted. Supersedes ADR-003. Relates to ADR-007.
+- **Problema registrado:** S1:12 — "reclamando que paciente recebeu o lembrete duas vezes, às vezes três"; S1:16 — "o envio é síncrono, uma conexão smtp por e-mail, e o smtp da VPS fica lento de tarde"
+- **Alternativas:** S1:24 — "database é o mais fácil, não precisa subir nada novo, só a tabela jobs"; S1:25 — "database eu não queria. o worker fica fazendo polling e lock na tabela jobs o tempo todo, isso pesaria no Postgres, que já fica apertado na VPS de tarde"; S1:27 — "sqs seria legal mas a gente nem tá na aws"; S1:28 — "não vou abrir conta na aws só pra ter fila. se um dia a gente for pra lá a gente revê"
+- **Decisão:** S1:29 — "então redis. sobe um container de redis na VPS e roda o worker num container separado"; S1:31 — "fechado: redis + worker dedicado. o comando vira `lembretes:enfileirar`, só seleciona o que tem que sair e despacha um job por lembrete"; S1:32 — "na fila `notificacoes`. separa da default pq vai ter outras coisas lá"; S1:34 — "precisa de uma trava pra não despachar o mesmo lembrete duas vezes se o worker atrasar"
+- **Consequências registradas:** positivas: S1:43 — "o enfileirar tá rodando em 3 segundos agora"; S1:44 — "nenhuma reclamação de duplicado desde ontem"; P1:68 — "Os jobs de lembrete ficaram no Redis e puderam ser reprocessados."; negativa: P1:21 — "jobs da fila `notificacoes` falharam para clínicas não migradas."
+- **Needs Input:** nenhum para motivo, alternativas e consequências.
+- **Data e relações:** 2020-02-12 (S1:29-32; commit `e4cf1d5`).
+
+### C09 — SMS pelo Twilio em canal único
+
+- **Veredito:** ADR-006, Accepted. Amended by ADR-016. Relates to ADR-007.
+- **Problema registrado:** S1:46 — "paciente não lê e-mail"; S1:47 — "faltas subiram pra 22% em fevereiro"
+- **Alternativa:** S1:51 — "não dá pra continuar só no e-mail e melhorar o texto/horário? tipo mandar 24h antes e de novo 2h antes"; S1:52 — "acho que não resolve. o paciente não abre o e-mail, não é questão de horário"
+- **Decisão:** S1:53 — "ficar só no e-mail não resolve as faltas. vamos de SMS"; S1:54 — "provedor externo, não vou inventar nada. olhei o Twilio, API simples e tem número brasileiro"; S1:59 — "por enquanto simples: um canal pra todo mundo, configurado no .env"
+- **Consequências registradas:** positiva: S1:65 — "SMS em produção nas 3 parceiras primeiro."; negativas: S1:162 — "o provedor de SMS ficou instável (Twilio estourando timeout direto) e vi job de lembrete preso e alguns repetidos"; S2:94 — "é caro por mensagem e paciente lê muito menos que whatsapp"
+- **Needs Input:** não há registro de medição de faltas depois do SMS, só do piloto de WhatsApp.
+- **Data e relações:** 2020-03-10 (S1:53-54).
+
+### C10 — Interface `CanalLembrete`
+
+- **Veredito:** ADR-007, Accepted. Relates to ADR-005, ADR-006, ADR-015 e ADR-016.
+- **Motivo registrado:** S1:55 — "um dia vai ter WhatsApp, deixa preparado"; S1:56 — "o job não chama o Twilio direto."; S1:57 — "quando vier whatsapp é só mais uma"
+- **Alternativas:** Needs Input.
+- **Consequências registradas:** positiva: S2:90 — "quase não mexemos no job"; S2:91 — "a interface de 2020 se pagou". Negativa: Needs Input.
+- **Data e relações:** 2020-03-10 (S1:56-57; commit `850b301`).
+
+### C11 — API REST versionada na URL
+
+- **Veredito:** ADR-008, Accepted. Relates to ADR-001 e ADR-009.
+- **Contexto:** S1:82 — "a api mora no mesmo monolito, em routes/api.php"; o plano de 2019 previa outra coisa: D1:69 — "App do paciente em React Native, consumindo uma API GraphQL."
+- **Motivo registrado:** S1:83 — "app de loja não dá pra forçar atualização, tem paciente que vai ficar meses com a versão velha instalada"; S1:84 — "então a gente não pode quebrar contrato."
+- **Alternativa:** S1:85 — "versão no header não seria mais"; S1:86 — "até seria, mas na URL é mais fácil de enxergar no log e de rotear."
+- **Consequências registradas:** positiva: S1:157 — "o app 3.0 continua usando /api/v1, não precisou de v2". Negativa: Needs Input.
+- **Needs Input:** a comparação entre REST e GraphQL não está registrada em nenhuma fonte.
+- **Data e relações:** 2021-02-17 (S1:83-87).
+
+### C12 — Token opaco do Sanctum em vez de JWT
+
+- **Veredito:** ADR-009, Accepted. Relates to ADR-008 e ADR-014.
+- **Alternativa:** S1:88 — "pensei em JWT com tymon/jwt-auth, que eu usava no meu emprego anterior"; S1:90 — "blacklist no cache, ou token curto com refresh"
+- **Motivo registrado:** S1:89 — "jwt stateless é chato de revogar."; S1:91 — "o Sanctum resolve: token opaco guardado no banco, revogar é apagar a linha"; S1:92 — "e é oficial do laravel, menos uma dependência de terceiro. topo Sanctum"
+- **Decisão:** S1:93 — "fechado: REST, /api/v1, Sanctum com um token por dispositivo"
+- **Consequências registradas:** positiva: a revogação (S1:91). Dificuldade registrada: S1:94 — "o paciente loga antes de a gente saber a clínica", contornada em S1:95 e mudada em `9356b12`.
+- **Needs Input:** consequências negativas posteriores não estão registradas em fonte.
+- **Data e relações:** 2021-02-17 (S1:91-93).
+
+### C13 — Migração da VPS para a AWS
+
+- **Veredito:** ADR-010, Accepted. Supersedes ADR-004.
+- **Registro:** S1:105 — "a migração da VPS pra AWS terminou na sexta. RDS, ElastiCache, aplicação e worker rodando lá. a VPS desliga dia 30"; commits `69b2887` (2021-05-11, aplicação atrás do balanceador) e `cad4e26` (2021-06-08, remoção do script de deploy).
+- **Estado em 2022:** P1:27 — "Postgres gerenciado na AWS (RDS), uma instância"; P1:28 — "Duas instâncias da aplicação Laravel atrás de um balanceador."; P1:30 — "Redis gerenciado (ElastiCache) para fila e sessões."
+- **Motivo:** Needs Input. **Alternativas:** Needs Input. **Data exata da decisão:** Needs Input (a migração terminou na sexta anterior a 2021-06-07; o primeiro registro é o commit de 2021-05-11).
+- **Consequências registradas:** só como contexto: E1:20 — "o banco na AWS já está com criptografia de disco ativada"
+- **Data e relações:** 2021-06-07 (S1:105).
+
+### C14 — Scheduler em contêiner próprio
+
+- **Veredito:** não pede ADR. Evidente: não: só o commit `d93c79b`, no compose de desenvolvimento; nenhuma fonte registra a decisão nem a produção.
+
+### C15 — Duas instâncias atrás do balanceador
+
+- **Veredito:** não pede ADR. Estrutural: sim. Evidente: não: S1:113 — "subi ontem no fim do dia a segunda instância da aplicação atrás do balanceador" é relato de uma ação, sem registro de decisão nem de motivo. Estável: sim.
+- **Destino:** contexto das ADRs 011 e 012.
+
+### C16 — Anexos no S3 com URL temporária
+
+- **Veredito:** ADR-011, Accepted. Relates to ADR-012.
+- **Problema registrado:** S1:114 — "o exame que a recepção subiu de manhã dá 404 quando abre"; S1:116 — "upload caiu numa instância e o download na outra"
+- **Decisão:** S1:121 — "anexos vão pro S3. download por URL pré-assinada (`temporaryUrl`), expirando em poucos minutos. o arquivo nunca fica público"; S1:123 — "bucket com bloqueio de acesso público e criptografia, e uma role pra aplicação só com put/get nele"
+- **Motivo:** o problema de S1:114-116. **Alternativas:** Needs Input.
+- **Consequências registradas:** positiva: S1:132 — "testei upload e download alternando instância, tudo ok". Negativa: Needs Input.
+- **Data e relações:** 2021-08-10 (S1:121; commit `72295a3`).
+
+### C17 — Sessões no Redis
+
+- **Veredito:** ADR-012, Accepted. Relates to ADR-011.
+- **Problema registrado:** S1:117 — "gente sendo deslogada do nada"; S1:118 — "trocou de instância, perdeu a sessão"
+- **Decisão:** S1:122 — "e no mesmo movimento a sessão vai pro Redis, que a gente já tem no ElastiCache"; S1:126 — "sessão é só SESSION_DRIVER=redis, usa a conexão que já existe"
+- **Alternativas:** Needs Input. **Consequência negativa:** Needs Input.
+- **Data e relações:** 2021-08-10 (S1:122; commit `4e96d46` de 2021-08-17).
+
+### C18 — Criptografia de campos e hash de CPF
+
+- **Veredito:** ADR-013, Accepted. A ADR-014 depende dela.
+- **Origem:** E1:16 — "Notas clínicas e CPF precisam de criptografia em nível de campo."; E1:17 — "devem ser gravados já criptografados pela aplicação, campo a campo"
+- **Motivo registrado:** E1:20 — "Com tudo numa base só, é exatamente esse cenário que precisamos reduzir."
+- **Alternativa descartada:** E1:19 — "A criptografia em repouso do banco gerenciado não basta."
+- **Busca por CPF:** E1:23 — "um valor calculado a partir do número com uma chave secreta (um hash com chave), que sempre dá o mesmo resultado para o mesmo CPF mas não permite voltar ao número"
+- **Adesão:** E1:52 — "Vamos fazer a criptografia de CPF e notas clínicas antes de qualquer unificação, com o hash para a busca por CPF do jeito que você descreveu."
+- **Condição de ordem:** E1:26 — "Não recomendo fazer as duas coisas ao mesmo tempo"
+- **Consequências registradas:** o desenho adotado em A2:68-69. Negativas: Needs Input.
+- **Nota:** E1:26 é uma condição de ordem, não uma alternativa. O passe do SubQ a listou como alternativa; corrigido aqui.
+- **Data e relações:** 2022-05-04 (E1:52; orientação da DPO em 2022-05-03).
+
+### C19 — Schema único com `tenant_id` e escopo global
+
+- **Veredito:** ADR-014, Accepted. Supersedes ADR-002. Depends on ADR-013. Relates to ADR-009.
+- **Gatilho:** P1:57 — "O tempo total é a soma do tempo de cada schema, e cresce com o número de clínicas."
+- **Problemas a resolver:** A2:16 — "o tempo de migration cresce com o número de clínicas"; A2:17 — "durante o deploy existe um estado misto"
+- **Alternativas:** A2:23 — "Manter um schema por clínica, rodando as migrations em paralelo por schema", descartada em A2:27 — "Só reduz o tempo; não muda a natureza do problema."; A2:29 — "Um banco por clínica", descartada em A2:33 — "Piora o problema de migração"; A2:35 — "Schema único com Row Level Security (RLS) do Postgres", descartada em A2:41 — "conflita com o pool de conexões" e A2:42 — "ninguém do time domina RLS."
+- **Decisão:** A2:55 — "A migration passa a rodar uma vez só, independentemente do número de clínicas, e o deploy deixa de ter estado misto"
+- **Condição:** A2:66 — "A unificação só começa depois que estiver em produção a criptografia de campos pedida pela DPO"
+- **Consequências registradas:** positivas: S1:147 — "janela de sábado concluída, contagens batendo em todas as tabelas"; A2:62 — "Efeito colateral bem-vindo, citado pelo Thiago". Negativas: A2:59 — "pode trazer dados de outra clínica"; A2:60 — "a separação física deixa de existir"; bug de fuso vindo da reescrita do comando (S2:32 — "isso veio na reescrita do comando na unificação, em junho?"; S2:33 — "veio."), corrigido em `81c9949`.
+- **Divergência de motivo:** A2:62 — "**Não foi motivo da escolha**; Rafael pediu para não vender a mudança internamente como economia, porque o motivo é o deploy." contra S2:103 — "a unificação do banco foi pra economizar no RDS" e S2:104 — "sim, a conta caiu bastante depois disso".
+- **Fonte adotada: a ata.** Por quê: (1) é contemporânea da decisão (2022-05-20, redigida por Marcos na reunião) e registra a frase de quem propôs a opção; (2) no Slack, a frase é uma pergunta induzida de quem não participou da reunião (A2:7 lista os presentes), feita para um slide de conselho, e a resposta confirma que a conta caiu, não que a economia foi o motivo; (3) o `contexto/LEIA-ME.md` avisa que as pessoas falam de memória. A economia fica registrada como efeito colateral, não como motivo.
+- **Consulta ao Jev (consultiva):** supported, confiança 0,99, sobre os trechos de A2:12-19, A2:55, A2:57-62 e S2:103-105.
+- **Data e relações:** 2022-05-20 (A2:55).
+
+### C20 — Evento de mudança de status e listeners
+
+- **Veredito:** não pede ADR. Evidente: não: só os commits `8aad4ed` e `9c5c3ab`; nenhuma fonte registra a decisão nem o motivo.
+
+### C21 — Busca com Laravel Scout e Meilisearch
+
+- **Veredito:** não pede ADR. Estrutural: sim (serviço novo). Evidente: sim. Estável: não: S2:71 — "ok, mas é teste. duas semanas e a gente decide"; revertido em 2023-06-06 (`a9de541`, `307e564`, `c99efbb`), sem mudança na arquitetura.
+- **Registro para a lista de descartados:** problema S2:65 — "se a recepção digita o nome com erro ou sem acento não acha"; resultado S2:76 — "resultado do teste da busca: não compensou"; motivos S2:77 — "é mais um serviço pra manter (índice, reindexação quando falha, backup, alerta), e pro volume atual a diferença foi pequena".
+
+### C22 — WhatsApp pela Cloud API como canal principal, com SMS de fallback
+
+- **Veredito:** duas ADRs, por serem duas decisões em datas diferentes: ADR-015 (canal WhatsApp pela Cloud API, sem BSP) e ADR-016 (WhatsApp como canal principal, com SMS de fallback).
+- **Canal pela Cloud API (ADR-015):** S2:97 — "a Cloud API direta ficou simples: template aprovado no gerenciador da Meta e uma chamada HTTP por lembrete"; alternativa S2:95 — "por que direto na Cloud API da Meta e não num BSP?"; motivo S2:96 — "cobram por mensagem em cima do que a meta já cobra, e seria mais um intermediário guardando dado de paciente". Consequência negativa: Needs Input. Data: 2023-09-05 (commit `174d1ba`; a justificativa foi registrada em 2023-09-12). Relates to ADR-007 e ADR-016.
+- **Canal principal com fallback (ADR-016):** decisão S2:85 — "a partir de hoje o WhatsApp é o canal principal dos lembretes em todas as clínicas. SMS fica de fallback"; S2:86 — "o whatsapp só vai pra paciente com `aceita_whatsapp` marcado. sem aceite, ou se a mensagem falhar, sai SMS como antes"; motivo S2:87 — "faltas caíram de 18% pra 11%" e S2:94 — "o SMS é o 18% do piloto. é caro por mensagem e paciente lê muito menos que whatsapp"; alternativa S2:93 — "por que não ficamos só no SMS, já que funcionava?"; consequências: positiva S2:101 — "já teve 3 clínicas pedindo demo", desenho S2:90 — "com uma cadeia que tenta o whatsapp e cai pro sms", negativa S2:92 — "no app entra na próxima versão". Data: 2023-09-12 (S2:85; commit `16d93d2`). Amends ADR-006. Relates to ADR-007 e ADR-015.
+
+### C23 — Remoção do canal de e-mail
+
+- **Veredito:** não pede ADR. É consequência da ADR-006 e da ADR-016, não decisão própria: o canal em produção deixou de ser o e-mail em S1:65 e `5b4aca3` só remove código. Estrutural: não.
+
+### C24 — Serviço de disponibilidade
+
+- **Veredito:** não pede ADR. Evidente: não: refactor sem registro em nenhuma fonte (`e3b2252`, `8cd4f7d`). Estrutural: não muda componentes nem interfaces públicas.
+
+### C25 — Deploy pela pipeline
+
+- **Veredito:** não pede ADR neste conjunto. Evidente: não há registro da decisão (quem, quando, por quê). O que existe é a descrição do mecanismo: P1:32 — "O deploy é feito pela pipeline"; P1:58 — "A pipeline troca o código primeiro e migra depois." Needs Input total: data e motivo. Fica descrito no HLD como mecanismo atual e citado nas consequências da ADR-002.
+
+### C26 — PostgreSQL como banco
+
+- **Veredito:** não pede ADR. Evidente: não: A1:47 — "Banco: Postgres (o Rafael já deixou configurado)" constata um fato anterior à ata; não há registro de decisão. Se alguém quiser registrá-la, o motivo e as alternativas são Needs Input.
+
+### Lista final de ADRs
+
+| ADR | Candidato | Decisão (uma por ADR) | Data | Status | Relações |
+|---|---|---|---|---|---|
+| ADR-001 | C01 | Monolito Laravel com telas em Blade | 2019-04-01 | Accepted | relates to ADR-008 |
+| ADR-002 | C02 | Isolamento por schema PostgreSQL por clínica | 2019-04-02 | Superseded | superseded by ADR-014; relates to ADR-009 |
+| ADR-003 | C03 | Lembretes por e-mail em comando agendado síncrono | 2019-04-02 | Superseded | superseded by ADR-005 |
+| ADR-004 | C06 | Implantação numa VPS única | 2019-04-02 | Superseded | superseded by ADR-010 |
+| ADR-005 | C08 | Fila no Redis com worker dedicado para os lembretes | 2020-02-12 | Accepted | supersedes ADR-003; relates to ADR-007 |
+| ADR-006 | C09 | SMS pelo Twilio como canal de lembrete | 2020-03-10 | Accepted | amended by ADR-016; relates to ADR-007 |
+| ADR-007 | C10 | Interface `CanalLembrete` para os canais de lembrete | 2020-03-10 | Accepted | relates to ADR-005, ADR-006, ADR-015, ADR-016 |
+| ADR-008 | C11 | API REST versionada na URL | 2021-02-17 | Accepted | relates to ADR-001, ADR-009 |
+| ADR-009 | C12 | Token opaco do Sanctum na API | 2021-02-17 | Accepted | relates to ADR-008, ADR-014 |
+| ADR-010 | C13 | Migração da VPS para a AWS | 2021-06-07 | Accepted | supersedes ADR-004 |
+| ADR-011 | C16 | Anexos no S3 com URL temporária | 2021-08-10 | Accepted | relates to ADR-012 |
+| ADR-012 | C17 | Sessões no Redis | 2021-08-10 | Accepted | relates to ADR-011 |
+| ADR-013 | C18 | Criptografia de CPF e notas clínicas com hash de busca | 2022-05-04 | Accepted | (a ADR-014 depende dela) |
+| ADR-014 | C19 | Schema único com `tenant_id` e escopo global | 2022-05-20 | Accepted | supersedes ADR-002; depends on ADR-013; relates to ADR-009 |
+| ADR-015 | C22 | Canal WhatsApp pela Cloud API da Meta, sem BSP | 2023-09-05 | Accepted | relates to ADR-007, ADR-016 |
+| ADR-016 | C22 | WhatsApp como canal principal, com SMS de fallback | 2023-09-12 | Accepted | amends ADR-006; relates to ADR-007, ADR-015 |
+
+São 16 ADRs. A parada prevista para o dono revisar esta lista acontece antes de a S004 escrever qualquer ADR.
+
+### Descartados pela regra dos 3 Es
+
+| Candidato | Evidência | Estrutural | Evidente | Estável | Justificativa |
+|---|---|---|---|---|---|
+| C04 sessão em arquivo | `4cef92a`; D1:59 | sim | não | sim | padrão do framework, não decisão |
+| C05 anexos em disco local | `33e9bfb`; D1:55 | sim | não | sim | descrição sem registro de decisão; disco padrão |
+| C07 Sentry | `2bc64ae` | em parte | não | sim | adoção de ferramenta sem registro de decisão |
+| C14 scheduler em contêiner | `d93c79b` | em parte | não | sim | só o compose de desenvolvimento |
+| C15 duas instâncias | S1:113 | sim | não | sim | relato de ação, sem decisão registrada |
+| C20 evento de status | `8aad4ed` | em parte | não | sim | sem registro de decisão nem de motivo |
+| C21 Scout e Meilisearch | `a08461f`; S2:65-81 | sim | sim | não | teste de duas semanas, revertido |
+| C23 remoção do canal de e-mail | `5b4aca3` | não | não | sim | consequência de outras decisões |
+| C24 serviço de disponibilidade | `e3b2252` | não | não | sim | refactor sem registro |
+| C25 deploy pela pipeline | `cad4e26`; P1:32 | sim | não | sim | sem registro de quando, nem de por quê |
+| C26 PostgreSQL | `c5c258b`; A1:47 | sim | não | sim | fato anterior à ata, sem registro de decisão |
+
+Além destes, todos os commits das categorias N0 a N11 (seção 3) ficam fora por não serem estruturais: funcionalidade, correção, dependência, ferramenta, ambiente, documentação, rotina de infraestrutura, layout e configuração.
+
 ## 3. Não candidatos
 
 Commits que o censo não trata como decisões arquiteturais. Alguns têm discussão em rastro e estão anotados: é material para a lista de descartados do índice.

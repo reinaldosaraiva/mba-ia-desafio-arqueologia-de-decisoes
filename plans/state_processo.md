@@ -16,9 +16,9 @@ Registro cronológico de como a IA foi conduzida neste trabalho. É a fonte do `
 |---|---|
 | pi + glm-5.4 (zai) | Condutor: decide o que investigar, escreve os prompts, confere cada afirmação contra as fontes e escreve as entregas. |
 | Skills do MAS (`decide`, `master`, `reentry`) | Estrutura do trabalho: complexidade, plano em sessões, estado em arquivos. |
-| `ask subq` (SubQ Savant 1.4, read-only, medido) | Segunda leitura, de outro provider: verificador cego do plano, passe independente de candidatos, validador da entrega. |
+| `ask subq` (SubQ Savant 1.4, read-only, medido) | Segunda leitura, de outro provider: verificador cego do plano e passe independente de decisões. |
 | `mas-validate` | Revisão cruzada da entrega por outro provider. |
-| Jev (`mas-harness` do release `jev-77bd4bed8402`) | Consulta consultativa, no máximo uma por rodada, só em caso material não resolvido. |
+| Jev (`mas-harness` do release `jev-77bd4bed8402`, modelo `jev-1.13.0`) | Consulta consultativa, no máximo uma por trecho autorizado, só em caso material não resolvido. |
 | git | Fonte dos fatos (o quê mudou e quando). Nenhum modelo é usado nessa camada. |
 | PlantUML (`-checkonly`) | Compilação dos diagramas C4. |
 
@@ -54,22 +54,38 @@ Registro cronológico de como a IA foi conduzida neste trabalho. É a fonte do `
 12. Histórico exportado com `git log --reverse --format='%h %ad %an %s' --date=short 683762f` para `plans/state_historico_git.md`: 163 linhas, mais contagem por ano e por autor.
 13. Censo, método: percorri a lista dos 163 commits (hash, data, autor, assunto) e abri o `git show --stat` de quatro commits cujo assunto não dizia do que se tratava (`abd9fdd`, `7e10085`, `5b4aca3`, `69b2887`). Atribuí cada commit a um candidato (C01 a C26) ou a uma categoria de não candidato (N0 a N11). Um script em Python juntou esse mapa com o `git show --name-only` de cada commit e gerou as tabelas do censo, para que nenhum hash ou caminho seja digitado à mão.
 14. Checagem mecânica do censo: 163 hashes distintos, nenhum inválido; 87 caminhos distintos, nenhum inválido; os sete rastros citados. O script ficou em `plans/tools/checar_evidencias.py`. A primeira versão dele marcava como caminho tudo que estivesse entre crases com barra (nome de branch, slug do fork, arquivo futuro); refinei para só checar tokens cujo primeiro segmento é um arquivo ou pasta que já existiu no repo. Uma segunda rodada ainda acusava como problema os arquivos de `plans/` que existem no disco mas ainda não foram commitados; corrigi a ordem das checagens (caminho em `plans/` é conferido no disco, o resto no git). Testei com uma citação correta (passa), uma citação trocada, um hash inventado, um caminho inventado e um número de linha errado (os quatro falham).
-15. Contrato congelado, S002 escrita, quadro (`INDEX.md` e `CURRENT.md`) atualizado e checador de consistência do Reentry rodado.
 
 ### Iteração 3 — 2026-12-08 — sessão S002
 
-16. Commit da S001 (`669773f`) e push. Antes do commit, rodei a checagem de evidências olhando só a linha de resumo, que dizia "problemas: 3". Abri a saída completa no passo seguinte: os três eram caminhos de entregas que ainda não existem (`docs/HLD.md`, `docs/adrs/README.md`, `docs/c4/…`). Ajustei o script para tratar essas superfícies como aviso.
-17. S002, linha de base: branch `reentry/P001`, `683762f` ancestral, checagem de evidências sem problema.
-18. Para cada candidato conferi por comando: existência no HEAD (`git cat-file -e`), os commits que adicionaram ou removeram cada arquivo-chave (`git log --diff-filter=AD`) e as linhas alteradas dos commits principais (`git show <hash> -- <arquivo>`). Li também no HEAD o conteúdo de `composer.json`, `routes/api.php`, dos arquivos de `config/`, os nomes de variáveis do `.env.example`, o `docker-compose.yml`, o `app/Console/Kernel.php`, o job dos lembretes e os models.
-19. Resultado: seção 2A do censo, com a linha do tempo dos 26 candidatos e 12 relações com os dois lados.
+15. Commit da S001 (`669773f`) e push. Antes do commit, rodei a checagem de evidências olhando só a linha de resumo, que dizia "problemas: 3". Abri a saída completa no passo seguinte: os três eram caminhos de entregas que ainda não existem (`docs/HLD.md`, `docs/adrs/README.md`, `docs/c4/…`). Ajustei o script para tratar essas superfícies como aviso.
+16. S002, linha de base: branch `reentry/P001`, `683762f` ancestral, checagem de evidências sem problema.
+17. Para cada candidato conferi por comando: existência no HEAD (`git cat-file -e`), os commits que adicionaram ou removeram cada arquivo-chave (`git log --diff-filter=AD`) e as linhas alteradas dos commits principais (`git show <hash> -- <arquivo>`). Li também no HEAD o conteúdo de `composer.json`, `routes/api.php`, dos arquivos de `config/`, os nomes de variáveis do `.env.example`, o `docker-compose.yml`, o `app/Console/Kernel.php`, o job dos lembretes e os models.
+18. Resultado: seção 2A do censo, com a linha do tempo dos 26 candidatos e 12 relações com os dois lados. Commit `107dfff` e push.
+
+### Iteração 4 — 2026-12-08 — sessão S003
+
+19. S003, linha de base: 26 candidatos com linha do tempo, checagem de evidências sem problema.
+20. Passe independente do SubQ (despacho D2, prompt P2): 14 decisões, mais uma seção "Sem evidência suficiente". Conferi a resposta por comando antes de usar: 40 citações com aspas e linha, nenhuma divergente do texto; 86 referências de linha, nenhuma fora do arquivo; 43 hashes, todos existentes. A comparação item a item está no fim de `plans/state_resposta_passe_subq.md`.
+21. Porquê de cada candidato: li de novo os trechos citados e escrevi 133 citações literais no formato `SIGLA:linha — "texto"`, todas conferidas por comando.
+22. Regra dos 3 Es aplicada aos 26 candidatos: 16 viram ADR (o C22 em duas, por serem duas decisões em datas diferentes) e 11 ficam na lista de descartados, mais as categorias de não candidato.
+23. Jev: conferi a procedência (referência e CLI no mesmo release), a capacidade (`jev --help`), registrei o consumo pretendido, preparei o pacote em diretório privado, rodei o preview (sem credencial e sem rede), e fiz uma única chamada. Resultado consultivo: `supported`, confiança 0,99. Removi a entrada privada e guardei os recibos.
 
 ## Despachos para modelos
 
 | # | Início | Alias → provider::modelo | Para quê | Resultado | Tokens | Custo em US$ (reportado pelo launcher) |
 |---|---|---|---|---|---|---|
 | D1 | 2026-12-08 11:07:27 | `subq` → `subq::subq-savant-1.4` | Verificador cego do roadmap (prompt P1) | SUCCESS em 31 s | 8.259 | 0,00216 |
+| D2 | 2026-12-08 13:28:21 | `subq` → `subq::subq-savant-1.4` | Passe independente de decisões (prompt P2) | SUCCESS em 5 min 59 s | 65.494 | 0,02210 |
+| J1 | 2026-12-08 13:40:53 | Jev `jev-1.13.0` pelo `mas-harness` do release `jev-77bd4bed8402` | Consulta consultiva sobre o motivo da unificação | `supported`, confiança 0,99, 1 chamada | 1.216 de entrada, 54 de saída | não reportado pelo CLI |
 
-2. **Commit feito com o resumo mal lido** (erro meu de processo, pego ao abrir a saída completa). Fiz o commit da S001 depois de uma checagem de evidências em que só olhei a última linha, "problemas: 3", sem ver quais eram. Evidência: ao rodar de novo com a saída completa, os três eram `docs/HLD.md`, `docs/adrs/README.md` e `docs/c4/…`, entregas que ainda não existem. Correção: nenhuma evidência estava errada; mudei o hábito (ler a saída completa antes de commitar) e o script, que agora classifica essas superfícies como aviso.
+## Jev
+
+- Trecho autorizado: S001 a S003 (dono, 2026-12-08). Limite adotado: no máximo 1 chamada remota neste trecho.
+- Chamadas anteriores neste trecho: nenhuma. Os despachos D1 e D2 foram para o SubQ, não para o Jev.
+- Consumo pretendido, registrado antes do despacho (S003, 2026-12-08): 1 chamada. Afirmação: o motivo registrado para unificar as clínicas num schema único foi o tempo e o estado misto do deploy, e não a economia de infraestrutura. Fonte: trechos literais de A2:12-19, A2:55, A2:57-62 (ata de 2022-05-20) e de S2:103-105 (Slack de 2023-10-17). Motivo: é a divergência que a ADR da unificação precisa registrar, e a resposta do Slack admite duas leituras.
+- Consumo feito: 1 chamada, em 2026-12-08 13:40:53. `request_sha256` `a520594217df1d622eac45eb12c750a97abeab09ded928c1b0f1d543201656b2`; recibos em `~/.cache/mas/jev-runs/p001-s003/run-001/` (`receipts.jsonl` e `report.json`); 1.216 tokens de entrada, 54 de saída; orçamento nominal de 12.000, sem estouro.
+- Parecer: `supported`, confiança 0,99. É consultivo. A decisão de adotar a ata é minha, com os motivos na seção 2B do censo, e conferi o trecho antes.
+- Cota do trecho esgotada: nenhuma outra chamada ao Jev até nova autorização do dono.
 
 ## Prompts
 
@@ -79,6 +95,16 @@ Texto exato enviado em `plans/state_prompt_verificador_cego.md`; resposta integr
 
 Adaptei o modelo do `/master` (etapa 4c) em dois pontos: (1) a diretiva entrou com a primeira linha da mensagem do dono e o enunciado completo, copiado de `README.md` no commit `683762f`; (2) incluí, logo depois do enunciado, as duas mensagens seguintes do dono na mesma conversa. O inventário de paths é o resultado do comando do item 7, sem curadoria.
 
+### P2 — Passe independente de decisões
+
+Texto exato enviado em `plans/state_prompt_passe_subq.md`; resposta integral e comparação em `plans/state_resposta_passe_subq.md`.
+
+Escrevi o prompt do zero. Ele pede uma lista de decisões com sete campos (primeiro registro, commits, documento, motivo, alternativas, desfazimento e divergência), com seis regras: não inventar e escrever "NAO REGISTRADO" quando faltar; não listar bug, funcionalidade, dependência, formatação, ambiente nem rotina; incluir decisões revertidas e sem motivo registrado; uma decisão por item; uma seção final "Sem evidência suficiente"; e citar só linha lida. O material entrou assim: histórico de 161 commits e os sete rastros inteiros, cada linha no formato `ID|número| texto`. O censo não entrou: o passe é cego de propósito, para a comparação valer.
+
 ## Erros da IA que eu peguei
 
 1. **Gerador do censo com o intervalo errado** (erro meu, pego por checagem mecânica). A primeira versão do gerador tirou o histórico do HEAD, que já tinha o meu commit do plano, em vez do intervalo até `683762f`. Evidência: a checagem de cobertura parou com "git log com 164 commits" e "sem classificacao: ['cce6e69']". Correção: fixei o intervalo em `683762f` e rodei de novo; a segunda execução fechou com 163 commits, 71 em candidatos e 92 em não candidatos.
+2. **Commit feito com o resumo mal lido** (erro meu de processo, pego ao abrir a saída completa). Fiz o commit da S001 depois de uma checagem de evidências em que só olhei a última linha, "problemas: 3", sem ver quais eram. Evidência: ao rodar de novo com a saída completa, os três eram `docs/HLD.md`, `docs/adrs/README.md` e `docs/c4/…`, entregas que ainda não existem. Correção: nenhuma evidência estava errada; mudei o hábito (ler a saída completa antes de commitar) e o script, que agora classifica essas superfícies como aviso.
+3. **SubQ rotulou como alternativa o que é uma condição de ordem.** No item D09 (criptografia), o campo "alternativas" trouxe a frase de E1:26, "Não recomendo fazer as duas coisas ao mesmo tempo". Evidência: a leitura de E1:25-26 mostra que a DPO recomenda uma ordem (criptografar antes de unificar), e a alternativa que ela descarta é outra, a criptografia em repouso (E1:19). Correção: a ADR-013 registra a condição à parte e a alternativa certa. A citação em si estava correta; o rótulo é que estava errado, e a checagem por comando não pega rótulo.
+4. **SubQ trocou o motivo da fila pelo motivo de rejeitar um driver.** No item D03, o campo "motivo" trouxe S1:25, a razão de não usar o driver `database`. Evidência: S1:12-16 registram o problema que motivou a mudança (lembrete duplicado porque uma execução de 14 minutos passava da próxima do cron); S1:24-28 são a comparação entre drivers. Correção: a ADR-005 usa o problema como motivo e S1:24-28 como alternativas.
+5. **SubQ disse que nenhum commit registra a migração para a AWS.** No item D14: "nenhum commit registra a migração em si". Evidência: `git show 69b2887` (2021-05-11) muda `TrustProxies` e o canal de log para a aplicação rodar atrás do balanceador. Correção: a ADR-010 cita `69b2887` como primeiro registro, antes do anúncio de S1:105.
