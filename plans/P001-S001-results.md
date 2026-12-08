@@ -4,7 +4,7 @@
 **Date:** 2026-12-08
 **Status:** COMPLETE
 **Session:** P001-S001 - Censo de candidatos e congelamento do contrato
-**Commit:** _o hash entra aqui no closeout da S002: o commit que contém este arquivo não pode citar a si mesmo_
+**Commit:** `669773f` (docs(plans): fecha a S001 com o censo de candidatos)
 **Reentry mode:** legacy-2.x
 
 ## Evidence Inventory (complete before drafting outcomes)

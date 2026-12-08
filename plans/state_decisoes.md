@@ -382,6 +382,226 @@ Rastros e as siglas usadas daqui em diante:
 - **Rastros:** A1:47, D1:23.
 - **Preliminar:** dúvida. A escolha aparece numa linha, sem motivo.
 
+## 2A. Linha do tempo provada (S002)
+
+Acrescentado na sessão `P001-S002`, em 2026-12-08. Cada linha abaixo foi conferida por comando: existência no HEAD com `git cat-file -e HEAD:<caminho>`, adição e remoção com `git log --diff-filter=AD -- <caminho>`, e leitura das linhas alteradas dos commits citados. "Último commit de implementação" é o último commit que constrói o mecanismo; teste e correção posteriores entram em "Depois".
+
+### C01 — Monolito Laravel com telas em Blade
+
+- **Primeiro registro:** `c5c258b` (2019-04-01), um dia antes da ata (A1:34).
+- **Implementação:** de `c5c258b` até `92b00f0` (2019-04-01), que removeu `package.json`, `webpack.mix.js`, `resources/js/app.js` e `resources/sass/app.scss`.
+- **Depois:** upgrades de framework (`5f57d55`, `2069974`, `9cae2ef`, `40d1dc9`), sem mudança na decisão.
+- **No HEAD (683762f):** `composer.json` com `laravel/framework` ^10.10 e `php` ^8.2; 8 arquivos de view em 7 pastas de `resources/views/`; nenhum arquivo de build de JavaScript.
+- **Relações:** relates to C11 (a API mora no mesmo monólito, S1:82).
+
+### C02 — Um schema PostgreSQL por clínica
+
+- **Primeiro registro:** A1:57 (2019-04-02).
+- **Implementação:** de `3b304c1` (2019-05-06) até `47031f4` (2019-05-17); `7a4da6a` criou `app/Http/Middleware/DefinirSchemaTenant.php` e a pasta `database/migrations/tenant`.
+- **Depois:** melhorias no comando (`6d40f5d`, `827eee1`, `d2bbdab`), sendo `d2bbdab` (2022-04-20) o último commit de implementação.
+- **Desfazimento:** a pasta `database/migrations/tenant` deixou de existir em `08fab1a` (2022-06-09); `827b1b7` (2022-06-28) removeu `app/Http/Middleware/DefinirSchemaTenant.php`, `app/Console/Commands/TenantsMigrate.php`, `app/Console/Commands/CriarTenant.php` e `app/Tenancy/GerenciadorSchemas.php`.
+- **No HEAD:** nenhum desses arquivos.
+- **Relações:** superseded by C19 (`827b1b7`; A2:53-55).
+
+### C03 — Lembretes por e-mail de forma síncrona por comando agendado
+
+- **Primeiro registro:** A1:50 (2019-04-02), também A1:25.
+- **Implementação:** `2187466` (2019-06-04), que registrou `lembretes:enviar` a cada 10 minutos em `app/Console/Kernel.php`. É também o último commit de implementação.
+- **Depois:** testes do comando em `136dc02` (2019-09-18).
+- **Desfazimento:** `d79772d` (2020-02-17) removeu `app/Console/Commands/EnviarLembretes.php` e criou `app/Console/Commands/EnfileirarLembretes.php`.
+- **No HEAD:** o comando antigo não existe.
+- **Relações:** superseded by C08 (S1:19, S1:31).
+
+### C04 — Login da equipe com sessão em arquivo
+
+- **Primeiro registro:** `4cef92a` (2019-04-08); D1:59 (julho de 2019). O `.env.example` do primeiro commit trazia `SESSION_DRIVER=file`.
+- **Implementação:** `4cef92a`, também o último commit de implementação.
+- **Mudança:** `4e96d46` (2021-08-17) trocou o padrão de sessão para Redis.
+- **No HEAD:** `app/Http/Controllers/Auth/LoginController.php`; `config/session.php` com `'driver' => env('SESSION_DRIVER', 'redis')`; `routes/web.php` com grupo `['auth', 'tenant']`.
+- **Relações:** a sessão em arquivo foi substituída por C17 (S1:118, S1:122; `4e96d46`).
+
+### C05 — Anexos no disco local
+
+- **Primeiro registro:** `33e9bfb` (2019-06-07); D1:55 (julho de 2019).
+- **Implementação:** `33e9bfb`, também o último commit de implementação.
+- **Desfazimento:** `1eec607` (2021-08-11) criou `app/Anexos/ArmazenamentoAnexos.php` para o S3; o disco local de anexos saiu de `config/filesystems.php` em `d7a7363` (2022-08-09).
+- **No HEAD:** `config/filesystems.php` sem disco local de anexos.
+- **Relações:** superseded by C16 (S1:121).
+
+### C06 — VPS única com deploy por script
+
+- **Primeiro registro:** A1:48 (2019-04-02); D1:63 e D1:65 (julho de 2019).
+- **Implementação:** `48fa4b5` (2019-06-25), que criou `scripts/deploy.sh` e `scripts/crontab`. É também o último commit de implementação.
+- **Desfazimento:** `cad4e26` (2021-06-08) removeu os dois arquivos; S1:105 registra a VPS desligada em junho de 2021.
+- **No HEAD:** sem pasta `scripts/`.
+- **Relações:** superseded by C13 (hospedagem: S1:105; `cad4e26`). A forma de deploy foi substituída pela pipeline (C25: P1:32).
+
+### C07 — Sentry
+
+- **Primeiro registro:** `2bc64ae` (2019-09-10), que acrescentou `sentry/sentry-laravel` ao `composer.json` e `SENTRY_LARAVEL_DSN` ao `.env.example`.
+- **Implementação:** `2bc64ae`, também o último commit de implementação.
+- **Depois:** atualização da dependência em `4e03756` (2024-09-24).
+- **No HEAD:** `config/sentry.php`, `app/Exceptions/Handler.php`, `sentry/sentry-laravel` ^4.1 no `composer.json`.
+
+### C08 — Fila no Redis com worker dedicado
+
+- **Primeiro registro:** S1:12 (2020-02-11, o problema); a decisão está em S1:29-32 (2020-02-12).
+- **Implementação:** de `e4cf1d5` (2020-02-12) até `8142e75` (2020-02-27). `e4cf1d5` criou no `docker-compose.yml` o serviço `worker` (`php artisan queue:work redis --queue=notificacoes,default`) e o serviço `redis`.
+- **Depois:** `83763e2` (2024-03-12) ajustou parâmetros do job (categoria N11).
+- **No HEAD:** `docker-compose.yml` com `worker` e `redis`; `app/Jobs/EnviarLembreteAgendamento.php`; `app/Console/Commands/EnfileirarLembretes.php`; `config/queue.php` com padrão Redis; `app/Console/Kernel.php` com `lembretes:enfileirar` a cada 10 minutos e `withoutOverlapping`.
+- **Relações:** supersedes C03 (`d79772d`; S1:19, S1:31); relates to C10 e C22 (o job recebe o canal por `CanalLembrete`).
+
+### C09 — SMS pelo Twilio em canal único
+
+- **Primeiro registro:** S1:46-47 (2020-03-10, o problema); a decisão em S1:53-59 (mesmo dia).
+- **Implementação:** de `850b301` (2020-03-10, commit compartilhado com C10) até `ecca671` (2020-03-16), que trocou o canal padrão de `email` para `sms` em `config/lembretes.php` e criou a variável `LEMBRETES_CANAL`.
+- **Depois:** testes em `4c4d6a8` (2020-05-06) e correção em `13eb367` (2020-09-09).
+- **Mudança:** `16d93d2` (2023-09-12) trocou `canal` por `canais` com `['whatsapp', 'sms']`.
+- **No HEAD:** `app/Lembretes/Canais/SmsTwilio.php`; `config/lembretes.php` com `'canais' => ['whatsapp', 'sms']`.
+- **Relações:** amended by C22 (`16d93d2`; S2:85-86, S2:93-94); relates to C10 (S1:56-60).
+
+### C10 — Interface `CanalLembrete`
+
+- **Primeiro registro:** S1:56-57 (2020-03-10).
+- **Implementação:** `850b301` (2020-03-10) criou `app/Lembretes/CanalLembrete.php` e `app/Lembretes/Canais/EmailCanal.php`; `8e6ba6a` (2020-07-08) acrescentou `app/Lembretes/Canais/LogCanal.php`.
+- **No HEAD:** `app/Lembretes/CanalLembrete.php`, `app/Lembretes/FabricaDeCanais.php` e `app/Lembretes/CanalComFallback.php`.
+- **Relações:** relates to C09 (S1:56-60); relates to C22 (S2:90-91).
+
+### C11 — API REST versionada na URL
+
+- **Primeiro registro:** S1:80-87 (2021-02-17).
+- **Implementação:** de `c1f87bc` (2021-03-09) até `b267361` (2021-03-17), em `routes/api.php`.
+- **Depois:** testes em `4f09b9c` (2021-03-23); entrada em produção em S1:100 (2021-03-24); funcionalidades e correções posteriores na API (N1 e N2).
+- **No HEAD:** `routes/api.php` com `Route::prefix('v1')`, rota `/auth/token` e grupo `['auth:sanctum', 'tenant']`; controladores em `app/Http/Controllers/Api/V1/`.
+- **Relações:** relates to C12 (S1:93); relates to C01 (S1:82).
+
+### C12 — Token opaco do Sanctum em vez de JWT
+
+- **Primeiro registro:** S1:88-93 (2021-02-17); S1:94-95 (2021-02-18).
+- **Implementação:** `4381c6b` (2021-03-02) e `e75f608` (2021-03-04). `e75f608` fez `app/Http/Middleware/DefinirSchemaTenant.php` ler o cabeçalho `X-Clinica` quando não há usuário logado.
+- **Mudança:** `827b1b7` (2022-06-28) criou `app/Http/Middleware/IdentificarTenantPorCabecalho.php`; `9356b12` (2022-07-12) removeu esse arquivo e passou a identificar o tenant pelo dono do token.
+- **No HEAD:** `config/sanctum.php`; `app/Http/Controllers/Api/V1/AuthController.php`, que recebe o slug da clínica no login e chama `createToken`; `app/Models/Paciente.php` com `HasApiTokens`.
+- **Relações:** relates to C11 (S1:93); relates to C19 (`9356b12`).
+
+### C13 — Migração da VPS para a AWS
+
+- **Primeiro registro:** `69b2887` (2021-05-11), que pôs `$proxies = '*'` em `app/Http/Middleware/TrustProxies.php` e `LOG_CHANNEL=stderr` no `.env.example`; o anúncio está em S1:105 (2021-06-07).
+- **Implementação no repo:** de `69b2887` até `cad4e26` (2021-06-08).
+- **No HEAD:** a infraestrutura de produção não está no repositório. Ficam o `.env.example` com as variáveis `AWS_*` e o `docker-compose.yml`, que é só de desenvolvimento. Nenhum arquivo de pipeline ou de infraestrutura de produção.
+- **Relações:** supersedes C06 (S1:105; `cad4e26`).
+
+### C14 — Scheduler em contêiner próprio
+
+- **Primeiro registro:** `d93c79b` (2021-06-15).
+- **Implementação:** `d93c79b`, também o último commit. Acrescentou no `docker-compose.yml` o serviço `scheduler`, com `php artisan schedule:work`.
+- **No HEAD:** `docker-compose.yml` com o serviço `scheduler`.
+- **Observação:** o commit muda só o compose de desenvolvimento; nenhum registro trata da produção.
+
+### C15 — Duas instâncias atrás do balanceador
+
+- **Primeiro registro:** `69b2887` (2021-05-11), aplicação preparada para rodar atrás do balanceador. A segunda instância aparece em S1:113, subida em 2021-08-09.
+- **Último registro:** S1:131 (2021-08-18), duas instâncias de volta.
+- **Commits:** nenhum exclusivo.
+- **No HEAD:** nenhum arquivo descreve as instâncias.
+- **Relações:** é o gatilho de C16 e de C17 (S1:114-122).
+
+### C16 — Anexos no S3 com URL temporária
+
+- **Primeiro registro:** S1:114-116 (2021-08-10, o problema); a decisão em S1:121 (mesmo dia).
+- **Implementação:** de `72295a3` (2021-08-10) até `220dd2e` (2021-08-12).
+- **Depois:** correção em `6ac7756` (2021-08-24) e testes em `e1f518b` (2021-09-14); `d7a7363` (2022-08-09) removeu `app/Console/Commands/MigrarAnexosParaS3.php`.
+- **No HEAD:** `app/Anexos/ArmazenamentoAnexos.php` com `DISCO = 's3'` e `temporaryUrl`; `config/filesystems.php` com disco `s3`; `league/flysystem-aws-s3-v3` no `composer.json`; serviço `s3` no `docker-compose.yml`.
+- **Relações:** supersedes C05 (S1:121; `1eec607`).
+
+### C17 — Sessões no Redis
+
+- **Primeiro registro:** S1:117-118 (2021-08-10, o problema); a decisão em S1:122 (mesmo dia).
+- **Implementação:** `4e96d46` (2021-08-17), também o último commit. Trocou os padrões de `config/session.php` e `config/cache.php` para Redis.
+- **No HEAD:** `config/session.php` com `'driver' => env('SESSION_DRIVER', 'redis')`.
+- **Relações:** substitui a sessão em arquivo de C04 (S1:118, S1:122; `4e96d46`).
+
+### C18 — Criptografia de campos e hash de CPF
+
+- **Primeiro registro:** E1:16-26 (2022-05-03); adesão de Rafael em E1:52 (2022-05-04).
+- **Implementação:** de `1be1d22` (2022-05-10) até `1896d92` (2022-05-17).
+- **Depois:** testes em `0b019de` (2022-05-24). A2:72 registra os casts em produção desde 2022-05-17.
+- **No HEAD:** `app/Criptografia/HashCpf.php`; `app/Models/Paciente.php` com `'cpf' => 'encrypted'` e `cpf_hash`; `app/Models/Agendamento.php` com `'notas_clinicas' => 'encrypted'`; `app/Console/Commands/CriptografarDadosPacientes.php`; `CPF_HASH_KEY` no `.env.example`.
+- **Relações:** C19 depends on this (A2:66-72; E1:25-26).
+
+### C19 — Schema único com `tenant_id`
+
+- **Primeiro registro:** P1:80 (2022-04-14, ação do postmortem). A consulta à DPO está em E1:14 (2022-05-03) e a decisão em A2:55 (2022-05-20).
+- **Implementação:** de `396964c` (2022-06-07) até `d7a7363` (2022-08-09), que removeu `app/Console/Commands/UnificarSchemas.php`.
+- **Migração em produção:** S1:147 (2022-06-27).
+- **Depois:** correção de fuso em `81c9949` (2022-11-08; S2:25-33) e teste do middleware em `e5cb391` (2024-09-10).
+- **No HEAD:** `app/Tenancy/BelongsToTenant.php`, `app/Tenancy/TenantContext.php`, `app/Tenancy/TenantScope.php`, `app/Http/Middleware/IdentificarTenant.php` e `database/migrations/2022_06_09_162000_add_tenant_id_to_tabelas_da_clinica.php`.
+- **Relações:** supersedes C02 (`827b1b7`; A2:53-55); depends on C18 (A2:66-72; E1:25-26); relates to C12 (`9356b12`).
+- **Divergência a registrar:** A2:62 contra S2:103-105 (motivo). Decisão da S003.
+
+### C20 — Evento de mudança de status e listeners
+
+- **Primeiro registro:** `8aad4ed` (2022-10-04).
+- **Implementação:** até `9c5c3ab` (2022-10-06).
+- **Depois:** `3f24942` (2023-11-14) usou o evento para avisar a lista de espera e criou `app/Listeners/AvisarListaEspera.php`.
+- **No HEAD:** `app/Events/AgendamentoStatusAlterado.php`, `app/Listeners/RegistrarMudancaDeStatus.php` e `app/Listeners/AvisarListaEspera.php`.
+
+### C21 — Busca com Laravel Scout e Meilisearch
+
+- **Primeiro registro:** S2:65-72 (2023-05-09).
+- **Implementação:** `a08461f` (2023-05-16), `0494bd3` (2023-05-16, serviço `meilisearch` no `docker-compose.yml`) e `8629f57` (2023-05-18). Em uso desde S2:73 (2023-05-18).
+- **Problema:** S2:74-75 (2023-05-24).
+- **Reversão:** `a9de541`, `307e564` e `c99efbb` (2023-06-06); S2:76-81.
+- **No HEAD:** sem `config/scout.php`, sem Meilisearch no `docker-compose.yml`, sem Scout no `composer.json`.
+
+### C22 — WhatsApp pela Cloud API com SMS de fallback
+
+- **Primeiro registro:** `174d1ba` (2023-09-05). O piloto de julho e agosto é citado em S2:87, sem commits próprios.
+- **Implementação:** até `16d93d2` (2023-09-12), que criou `app/Lembretes/CanalComFallback.php` e `app/Lembretes/FabricaDeCanais.php`.
+- **Depois:** testes em `0e38e8f` (2023-09-19); `5b4aca3` (2023-12-05) removeu o canal de e-mail (C23).
+- **No HEAD:** `app/Lembretes/Canais/WhatsAppCloud.php`, `app/Lembretes/CanalComFallback.php`, `app/Lembretes/FabricaDeCanais.php`; `config/lembretes.php` com `'canais' => ['whatsapp', 'sms']`; `aceita_whatsapp` em `app/Models/Paciente.php`.
+- **Relações:** amends C09 (`16d93d2`; S2:85-86, S2:93-94); relates to C10 (S2:90-91).
+
+### C23 — Remoção do canal de e-mail
+
+- **Primeiro registro:** `5b4aca3` (2023-12-05), único commit. Removeu `app/Lembretes/Canais/EmailCanal.php`.
+- **No HEAD:** sem o arquivo.
+- **Relação com C22:** nenhuma fonte liga as duas.
+
+### C24 — Serviço de disponibilidade
+
+- **Primeiro registro:** `e3b2252` (2025-01-21).
+- **Implementação:** até `8cd4f7d` (2025-02-18).
+- **No HEAD:** `app/Agenda/Disponibilidade.php`.
+
+### C25 — Deploy pela pipeline
+
+- **Primeiro registro:** `cad4e26` (2021-06-08), por inferência: o script de deploy foi removido sem substituto no repositório. Primeira menção explícita: P1:32 (2022-04-14).
+- **No HEAD:** nenhum arquivo de pipeline.
+- **Relações:** substitui a forma de deploy de C06 (`cad4e26`; P1:32).
+
+### C26 — PostgreSQL como banco
+
+- **Primeiro registro:** `c5c258b` (2019-04-01), cujo `.env.example` já trazia `DB_CONNECTION=pgsql`; A1:47 (2019-04-02).
+- **Implementação:** `c5c258b`, também o último commit.
+- **Depois:** versões do Postgres no compose (`ea99585`, `3962b4f`, `c83bd4a`), categoria N8.
+- **No HEAD:** `config/database.php` com `'default' => env('DB_CONNECTION', 'pgsql')`; serviço `postgres` no `docker-compose.yml`.
+
+### Relações provadas (resumo)
+
+| De | Relação | Para | Evidência do primeiro lado | Evidência do outro lado |
+|---|---|---|---|---|
+| C19 | substitui | C02 | `827b1b7`; A2:53-55 | arquivos do schema por clínica fora do HEAD |
+| C08 | substitui | C03 | `d79772d`; S1:19, S1:31 | `app/Console/Commands/EnviarLembretes.php` fora do HEAD |
+| C16 | substitui | C05 | `1eec607`; S1:121 | `config/filesystems.php` sem disco local de anexos |
+| C13 | substitui | C06 | `cad4e26`; S1:105 | `scripts/deploy.sh` fora do HEAD |
+| C17 | substitui a sessão de | C04 | `4e96d46`; S1:118, S1:122 | `config/session.php` com padrão Redis |
+| C22 | emenda | C09 | `16d93d2`; S2:85-86, S2:93-94 | `config/lembretes.php` com `canais` em vez de `canal` |
+| C19 | depende de | C18 | A2:66-72; E1:25-26 | commits de C18 (2022-05) antes dos de C19 (2022-06) |
+| C10 | relaciona-se com | C09 e C22 | S1:56-60; S2:90-91 | `app/Lembretes/CanalLembrete.php` no HEAD |
+| C12 | relaciona-se com | C11 e C19 | S1:93; `9356b12` | `routes/api.php` com `auth:sanctum` |
+| C11 | relaciona-se com | C01 | S1:82 | API em `routes/api.php`, no mesmo repositório |
+| C15 | dispara | C16 e C17 | S1:114-122 | commits de 2021-08-10 em diante |
+
 ## 3. Não candidatos
 
 Commits que o censo não trata como decisões arquiteturais. Alguns têm discussão em rastro e estão anotados: é material para a lista de descartados do índice.

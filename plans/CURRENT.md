@@ -15,7 +15,7 @@ Continue in stateless mode from plans/CURRENT.md
 ## Current Plan Pointer
 
 - Current master plan: `plans/P001.md`
-- Current executable session: `P001-S002`
+- Current executable session: `P001-S003`
 
 ## Current Session Baseline
 
@@ -27,7 +27,7 @@ For a fresh stateless session:
 4. read as regras globais do dono (o repo não tem arquivo de instruções próprio)
 5. read `plans/P001.md`
 6. read `plans/P001-design-contract.md` (only sections relevant to the active session)
-7. read the predecessor results file, `plans/P001-S001-results.md`
+7. read the predecessor results file, `plans/P001-S002-results.md`
 8. read the current executable session plan
 9. stop after reconstructing context unless the user explicitly asked to execute the session
 
@@ -38,7 +38,8 @@ Em modo 2.x, este arquivo pode guardar notas curtas, que não substituem o quadr
 - Branch de trabalho: `reentry/P001` (guarda `plans/`). A `main` recebe só os commits das entregas.
 - Fork de entrega: `reinaldosaraiva/mba-ia-desafio-arqueologia-de-decisoes` (remote `fork`). O remote `origin` continua no repo base.
 - Diretiva congelada do dono: `plans/state_enunciado.md`. Registro do processo: `plans/state_processo.md`.
-- S001 fechou com GO em 2026-12-08: o censo está em `plans/state_decisoes.md` (26 candidatos) e o histórico exportado em `plans/state_historico_git.md`.
+- S001 (GO, commit `669773f`) e S002 (PASS) fechadas em 2026-12-08. O censo, a linha do tempo e as relações estão em `plans/state_decisoes.md`; o histórico exportado, em `plans/state_historico_git.md`.
+- Próxima parada prevista: fim da S003, para o dono ver a lista final de ADRs antes da escrita (S004).
 - Commits por sessão são feitos pelo agente sem parada (autorização do dono em 2026-12-08). Paradas previstas: no fim da S003, antes da escrita das ADRs, e antes de qualquer push para a `main`.
 - Estado do trabalho em cada sessão: `plans/state_decisoes.md`. Checagem mecânica de hashes e caminhos: `python3 plans/tools/checar_evidencias.py <arquivo>`.
 

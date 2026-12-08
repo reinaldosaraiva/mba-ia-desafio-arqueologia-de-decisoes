@@ -56,11 +56,20 @@ Registro cronológico de como a IA foi conduzida neste trabalho. É a fonte do `
 14. Checagem mecânica do censo: 163 hashes distintos, nenhum inválido; 87 caminhos distintos, nenhum inválido; os sete rastros citados. O script ficou em `plans/tools/checar_evidencias.py`. A primeira versão dele marcava como caminho tudo que estivesse entre crases com barra (nome de branch, slug do fork, arquivo futuro); refinei para só checar tokens cujo primeiro segmento é um arquivo ou pasta que já existiu no repo. Uma segunda rodada ainda acusava como problema os arquivos de `plans/` que existem no disco mas ainda não foram commitados; corrigi a ordem das checagens (caminho em `plans/` é conferido no disco, o resto no git). Testei com uma citação correta (passa), uma citação trocada, um hash inventado, um caminho inventado e um número de linha errado (os quatro falham).
 15. Contrato congelado, S002 escrita, quadro (`INDEX.md` e `CURRENT.md`) atualizado e checador de consistência do Reentry rodado.
 
+### Iteração 3 — 2026-12-08 — sessão S002
+
+16. Commit da S001 (`669773f`) e push. Antes do commit, rodei a checagem de evidências olhando só a linha de resumo, que dizia "problemas: 3". Abri a saída completa no passo seguinte: os três eram caminhos de entregas que ainda não existem (`docs/HLD.md`, `docs/adrs/README.md`, `docs/c4/…`). Ajustei o script para tratar essas superfícies como aviso.
+17. S002, linha de base: branch `reentry/P001`, `683762f` ancestral, checagem de evidências sem problema.
+18. Para cada candidato conferi por comando: existência no HEAD (`git cat-file -e`), os commits que adicionaram ou removeram cada arquivo-chave (`git log --diff-filter=AD`) e as linhas alteradas dos commits principais (`git show <hash> -- <arquivo>`). Li também no HEAD o conteúdo de `composer.json`, `routes/api.php`, dos arquivos de `config/`, os nomes de variáveis do `.env.example`, o `docker-compose.yml`, o `app/Console/Kernel.php`, o job dos lembretes e os models.
+19. Resultado: seção 2A do censo, com a linha do tempo dos 26 candidatos e 12 relações com os dois lados.
+
 ## Despachos para modelos
 
 | # | Início | Alias → provider::modelo | Para quê | Resultado | Tokens | Custo em US$ (reportado pelo launcher) |
 |---|---|---|---|---|---|---|
 | D1 | 2026-12-08 11:07:27 | `subq` → `subq::subq-savant-1.4` | Verificador cego do roadmap (prompt P1) | SUCCESS em 31 s | 8.259 | 0,00216 |
+
+2. **Commit feito com o resumo mal lido** (erro meu de processo, pego ao abrir a saída completa). Fiz o commit da S001 depois de uma checagem de evidências em que só olhei a última linha, "problemas: 3", sem ver quais eram. Evidência: ao rodar de novo com a saída completa, os três eram `docs/HLD.md`, `docs/adrs/README.md` e `docs/c4/…`, entregas que ainda não existem. Correção: nenhuma evidência estava errada; mudei o hábito (ler a saída completa antes de commitar) e o script, que agora classifica essas superfícies como aviso.
 
 ## Prompts
 

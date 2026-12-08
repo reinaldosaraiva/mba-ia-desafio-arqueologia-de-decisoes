@@ -10,7 +10,9 @@ Regras (contrato de desenho de P001, §17 R3 e R4):
 - caminho: token entre crates cujo primeiro segmento é um arquivo ou pasta que já
   existiu no repo (cabeça da `main`). Precisa existir no HEAD ou em algum commit da
   `main`. Caminho em `plans/` que ainda não existe no disco vira aviso, não erro:
-  é artefato de trabalho coberto pelo checador do Reentry.
+  é artefato de trabalho coberto pelo checador do Reentry. Caminho nas superfícies de
+  entrega (`docs/adrs/`, `docs/HLD.md`, `docs/c4/`) é conferido no disco, porque nasce
+  ali antes de ir para a `main`; se ainda não existe, vira aviso.
 - citação de rastro: trecho `SIGLA:LINHA` ou `SIGLA:A-B` (podendo vir seguido de um
   parêntese) seguido de travessão e de citação literal entre aspas “...” ou "...";
   o trecho citado precisa aparecer dentro das linhas informadas do rastro.
@@ -83,6 +85,10 @@ def main(arquivos):
                     avisos.append(
                         "%s: caminho de plans/ ainda inexistente no disco: %s" % (arq, token)
                     )
+            elif token.startswith("docs/adrs/") or token.startswith("docs/c4/") or token == "docs/HLD.md":
+                # superfície de entrega: o arquivo nasce no disco antes de ir para a main
+                if not os.path.isfile(token):
+                    avisos.append("%s: entrega ainda inexistente no disco: %s" % (arq, token))
             elif not caminho_existe(token):
                 problemas.append("%s: caminho inexistente no HEAD e na main: %s" % (arq, token))
         for sigla, a, b, cita in CITACAO_RE.findall(texto):
