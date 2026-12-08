@@ -4,7 +4,7 @@
 **Date:** 2026-12-08
 **Status:** COMPLETE
 **Session:** P001-S003 - O porquê a partir dos rastros
-**Commit:** _o hash entra aqui no closeout da S004, pelo mesmo motivo das anteriores_
+**Commit:** `0392682` (docs(plans): fecha a S003 com o porquê e a lista final de ADRs)
 **Reentry mode:** legacy-2.x
 
 ## Evidence Inventory (complete before drafting outcomes)

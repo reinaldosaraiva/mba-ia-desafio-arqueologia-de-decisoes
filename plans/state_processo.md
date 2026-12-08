@@ -70,6 +70,14 @@ Registro cronológico de como a IA foi conduzida neste trabalho. É a fonte do `
 22. Regra dos 3 Es aplicada aos 26 candidatos: 16 viram ADR (o C22 em duas, por serem duas decisões em datas diferentes) e 11 ficam na lista de descartados, mais as categorias de não candidato.
 23. Jev: conferi a procedência (referência e CLI no mesmo release), a capacidade (`jev --help`), registrei o consumo pretendido, preparei o pacote em diretório privado, rodei o preview (sem credencial e sem rede), e fiz uma única chamada. Resultado consultivo: `supported`, confiança 0,99. Removi a entrada privada e guardei os recibos.
 
+### Iteração 5 — 2026-12-08 — sessão S004
+
+24. Aprovação do dono ("aprovo") da lista final. Antes de escrever, conferi o formato do plugin do curso (repositório `devfullcycle/claude-mkt-place`, agente `adr-generator`): cabeçalho com Status, Date e relações, e marcação de lacuna no texto. Mantive o que o enunciado pede e o plugin não dá: status em inglês, Needs Input sem tradução, data `AAAA-MM-DD` e commits citados.
+25. Escrevi as 16 ADRs a partir da seção 2B do censo, citando cada motivo por caminho, linha e texto literal. Ampliei a checagem de evidências para conferir essa forma de citação, e escrevi `plans/tools/verificar_entrega.py` com as checagens do enunciado que dão para fazer por comando.
+26. Checagem: 178 citações literais, 53 hashes e 53 caminhos conferidos; verificador sem falha.
+27. Validação cruzada com `mas-validate --validator subq --writer zai` (despacho D3): PASS sem P0, 8 achados de P2. Conferi cada um nas fontes: os 8 procediam; corrigi.
+28. Commits: ferramentas (`fbaf408`), ADRs e fechamento da sessão.
+
 ## Despachos para modelos
 
 | # | Início | Alias → provider::modelo | Para quê | Resultado | Tokens | Custo em US$ (reportado pelo launcher) |
@@ -77,6 +85,7 @@ Registro cronológico de como a IA foi conduzida neste trabalho. É a fonte do `
 | D1 | 2026-12-08 11:07:27 | `subq` → `subq::subq-savant-1.4` | Verificador cego do roadmap (prompt P1) | SUCCESS em 31 s | 8.259 | 0,00216 |
 | D2 | 2026-12-08 13:28:21 | `subq` → `subq::subq-savant-1.4` | Passe independente de decisões (prompt P2) | SUCCESS em 5 min 59 s | 65.494 | 0,02210 |
 | J1 | 2026-12-08 13:40:53 | Jev `jev-1.13.0` pelo `mas-harness` do release `jev-77bd4bed8402` | Consulta consultiva sobre o motivo da unificação | `supported`, confiança 0,99, 1 chamada | 1.216 de entrada, 54 de saída | não reportado pelo CLI |
+| D3 | 2026-12-08 14:43:39 | `subq` → `subq::subq-savant-1.4` (por `mas-validate`) | Validação cruzada das 16 ADRs | PASS sem P0, 8 de P2, em 3 min 22 s | 32.253 | 0,00895 |
 
 ## Jev
 
@@ -86,6 +95,7 @@ Registro cronológico de como a IA foi conduzida neste trabalho. É a fonte do `
 - Consumo feito: 1 chamada, em 2026-12-08 13:40:53. `request_sha256` `a520594217df1d622eac45eb12c750a97abeab09ded928c1b0f1d543201656b2`; recibos em `~/.cache/mas/jev-runs/p001-s003/run-001/` (`receipts.jsonl` e `report.json`); 1.216 tokens de entrada, 54 de saída; orçamento nominal de 12.000, sem estouro.
 - Parecer: `supported`, confiança 0,99. É consultivo. A decisão de adotar a ata é minha, com os motivos na seção 2B do censo, e conferi o trecho antes.
 - Cota do trecho esgotada: nenhuma outra chamada ao Jev até nova autorização do dono.
+- S004: nenhuma chamada. A cota do trecho autorizado foi consumida em J1, e não está claro se a aprovação da lista abre rodada nova; por isso fiquei sem chamar.
 
 ## Prompts
 
@@ -108,3 +118,8 @@ Escrevi o prompt do zero. Ele pede uma lista de decisões com sete campos (prime
 3. **SubQ rotulou como alternativa o que é uma condição de ordem.** No item D09 (criptografia), o campo "alternativas" trouxe a frase de E1:26, "Não recomendo fazer as duas coisas ao mesmo tempo". Evidência: a leitura de E1:25-26 mostra que a DPO recomenda uma ordem (criptografar antes de unificar), e a alternativa que ela descarta é outra, a criptografia em repouso (E1:19). Correção: a ADR-013 registra a condição à parte e a alternativa certa. A citação em si estava correta; o rótulo é que estava errado, e a checagem por comando não pega rótulo.
 4. **SubQ trocou o motivo da fila pelo motivo de rejeitar um driver.** No item D03, o campo "motivo" trouxe S1:25, a razão de não usar o driver `database`. Evidência: S1:12-16 registram o problema que motivou a mudança (lembrete duplicado porque uma execução de 14 minutos passava da próxima do cron); S1:24-28 são a comparação entre drivers. Correção: a ADR-005 usa o problema como motivo e S1:24-28 como alternativas.
 5. **SubQ disse que nenhum commit registra a migração para a AWS.** No item D14: "nenhum commit registra a migração em si". Evidência: `git show 69b2887` (2021-05-11) muda `TrustProxies` e o canal de log para a aplicação rodar atrás do balanceador. Correção: a ADR-010 cita `69b2887` como primeiro registro, antes do anúncio de S1:105.
+6. **Frase transcrita com maiúscula** (erro meu, pego pela checagem de citações). Na ADR-007, escrevi "O SMS é outra implementação." e o rastro tem "o SMS é outra implementação." Evidência: "citação não encontrada em contexto/slack/arquitetura.md:57". Correção: minúscula, igual à fonte.
+7. **Linha errada do LEIA-ME** (erro meu, pego pela mesma checagem). Na ADR-014, citei a nota "As pessoas falam de memória" como linha 16; é a linha 15. Correção: linha 15.
+8. **Nome de biblioteca entre crases tomado por caminho** (erro meu, pego pelo verificador da entrega). Na ADR-009, escrevi tymon/jwt-auth entre crases; o verificador tratou como caminho de arquivo e rejeitou, porque não existe no repositório. Evidência: "FALHA ADR-009 caminho existe no HEAD ou na main". Correção: sem crases. Um avaliador mecânico faria o mesmo.
+9. **Oito imprecisões minhas apontadas pelo validador cruzado.** Exemplos: uma frase sem citação na ADR-002; datas dadas como certas sem estar escritas na ADR-012; a remoção do canal de e-mail classificada como consequência na ADR-016. Evidência: os 8 achados de P2 do `mas-validate`, cada um conferido na fonte. Correção: as oito, listadas nos resultados da S004.
+
