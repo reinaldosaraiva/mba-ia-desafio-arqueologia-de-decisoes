@@ -67,7 +67,7 @@ Registro cronológico de como a IA foi conduzida neste trabalho. É a fonte do `
 19. S003, linha de base: 26 candidatos com linha do tempo, checagem de evidências sem problema.
 20. Passe independente do SubQ (despacho D2, prompt P2): 14 decisões, mais uma seção "Sem evidência suficiente". Conferi a resposta por comando antes de usar: 40 citações com aspas e linha, nenhuma divergente do texto; 86 referências de linha, nenhuma fora do arquivo; 43 hashes, todos existentes. A comparação item a item está no fim de `plans/state_resposta_passe_subq.md`.
 21. Porquê de cada candidato: li de novo os trechos citados e escrevi 133 citações literais no formato `SIGLA:linha — "texto"`, todas conferidas por comando.
-22. Regra dos 3 Es aplicada aos 26 candidatos: 16 viram ADR (o C22 em duas, por serem duas decisões em datas diferentes) e 11 ficam na lista de descartados, mais as categorias de não candidato.
+22. Regra dos 3 Es aplicada aos 26 candidatos: 15 viraram as 16 ADRs (o C22 em duas, por serem duas decisões em datas diferentes) e 11 ficam na lista de descartados, mais as categorias de não candidato.
 23. Jev: conferi a procedência (referência e CLI no mesmo release), a capacidade (`jev --help`), registrei o consumo pretendido, preparei o pacote em diretório privado, rodei o preview (sem credencial e sem rede), e fiz uma única chamada. Resultado consultivo: `supported`, confiança 0,99. Removi a entrada privada e guardei os recibos.
 
 ### Iteração 5 — 2026-12-08 — sessão S004

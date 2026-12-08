@@ -793,7 +793,7 @@ Acrescentado na sessão `P001-S003`, em 2026-12-08. Cada citação está no form
 
 ### C23 — Remoção do canal de e-mail
 
-- **Veredito:** não pede ADR. É consequência da ADR-006 e da ADR-016, não decisão própria: o canal em produção deixou de ser o e-mail em S1:65 e `5b4aca3` só remove código. Estrutural: não.
+- **Veredito:** não pede ADR. Não é decisão estrutural: o e-mail tinha deixado de ser o canal padrão em 2020 (`ecca671`), e `5b4aca3` só remove o código que já não era o canal padrão; nenhuma fonte comenta a remoção.
 
 ### C24 — Serviço de disponibilidade
 
