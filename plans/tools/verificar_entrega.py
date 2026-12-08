@@ -279,11 +279,31 @@ def hld():
     linkados = set()
     for n, arquivo in links:
         n = int(n)
-        checa(n in por_numero and arquivo == os.path.basename(por_numero[n]), "HLD link de ADR correto", arquivo)
+        alvo = os.path.normpath(os.path.join("docs", arquivo))
+        checa(
+            n in por_numero and alvo == por_numero[n],
+            "HLD link de ADR correto",
+            arquivo,
+        )
         linkados.add(n)
     for n in sorted(por_numero):
         if metadados(textos[n])[0] == "Accepted":
             checa(n in linkados, "HLD linka a ADR vigente %03d" % n)
+    atual = t.split("\n## Histórico", 1)[0]
+    achados = sorted(e for e in EXTINTOS if e in atual)
+    checa(not achados, "HLD não traz mecanismo extinto como atual", ", ".join(achados))
+
+
+EXTINTOS = (
+    "DefinirSchemaTenant", "TenantsMigrate", "tenants:migrate", "tenants:criar", "CriarTenant",
+    "GerenciadorSchemas", "lembretes:enviar", "scripts/deploy.sh", "mailhog", "migrations/tenant",
+    "EmailCanal", "Meilisearch", "Scout", "X-Clinica", "IdentificarTenantPorCabecalho", "clinica_<slug>",
+    "SESSION_DRIVER=file", "VPS", "UnificarSchemas", "MigrarAnexosParaS3",
+)
+OBRIGATORIOS_C4 = {
+    "c1": ("Equipe", "Paciente", "App do paciente", "Twilio", "WhatsApp", "Sentry"),
+    "c2": ("Nginx", "Aplicação", "Worker", "Agendador", "PostgreSQL", "Redis"),
+}
 
 
 def c4():
@@ -296,7 +316,25 @@ def c4():
             continue
         arquivos.append(caminho)
         checa("!include <C4/" in ler(caminho), "%s usa a biblioteca C4" % caminho)
+        texto = ler(caminho)
+        achados = sorted(e for e in EXTINTOS if e in texto)
+        checa(not achados, "%s sem mecanismo extinto" % caminho, ", ".join(achados))
+        if nivel in OBRIGATORIOS_C4:
+            faltam = [p for p in OBRIGATORIOS_C4[nivel] if p not in texto]
+            checa(not faltam, "%s traz os elementos obrigatórios" % caminho, ", ".join(faltam))
+        if nivel in ("c1", "c2"):
+            checa("S3" in texto or "Armazenamento" in texto, "%s mostra o armazenamento de objetos" % caminho)
+        if nivel == "c2":
+            rels = [l for l in texto.split("\n") if l.strip().startswith("Rel(")]
+            sem_tecnologia = [l for l in rels if l.count(",") < 3]
+            checa(bool(rels) and not sem_tecnologia, "C2: toda relação diz a tecnologia ou o protocolo", str(len(sem_tecnologia)))
+        if nivel == "c3":
+            checa(len(re.findall(r"^\s*Component\(", texto, re.M)) >= 5, "C3 mostra os componentes da aplicação")
     if arquivos:
+        candidatos = sorted(glob.glob(os.path.join(os.path.dirname(jar), "plantuml-*.jar")))
+        candidatos = [c for c in candidatos if not re.search(r"(javadoc|sources|-asl-|-bsd-|-epl-|-gplv2-|-lgpl-|-mit-|-java8)", c)]
+        if candidatos:
+            jar = candidatos[0]
         checa(os.path.isfile(jar), "plantuml.jar disponível em %s (ou PLANTUML_JAR)" % jar)
         if os.path.isfile(jar):
             r = subprocess.run(["java", "-jar", jar, "-checkonly"] + arquivos, capture_output=True, text=True)

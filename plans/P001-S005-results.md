@@ -4,7 +4,7 @@
 **Date:** 2026-12-08
 **Status:** COMPLETE
 **Session:** P001-S005 - Índice das ADRs: linha do tempo, grafo de relações e descartados
-**Commit:** _o índice vai em commit próprio, só com docs/adrs; os hashes entram aqui no closeout da S006_
+**Commit:** `f7f01b8` (docs(adrs): índice das decisões com linha do tempo, grafo e descartados) e `67b931a` (docs(plans): fecha a S005 e escreve a S006)
 **Reentry mode:** legacy-2.x
 
 ## Evidence Inventory (complete before drafting outcomes)
