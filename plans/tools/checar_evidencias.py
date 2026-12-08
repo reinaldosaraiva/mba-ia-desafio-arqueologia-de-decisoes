@@ -7,15 +7,17 @@ Uso: python3 plans/tools/checar_evidencias.py <arquivo.md> [<arquivo.md> ...]
 Regras (contrato de desenho de P001, §17 R3 e R4):
 - hash: token de 7 caracteres hexadecimais; precisa existir como commit
   (`git cat-file -e <hash>^{commit}`).
-- caminho: token entre crates cujo primeiro segmento é um arquivo ou pasta que já
+- caminho: token entre crases cujo primeiro segmento é um arquivo ou pasta que já
   existiu no repo (cabeça da `main`). Precisa existir no HEAD ou em algum commit da
   `main`. Caminho em `plans/` que ainda não existe no disco vira aviso, não erro:
   é artefato de trabalho coberto pelo checador do Reentry. Caminho nas superfícies de
   entrega (`docs/adrs/`, `docs/HLD.md`, `docs/c4/`) é conferido no disco, porque nasce
   ali antes de ir para a `main`; se ainda não existe, vira aviso.
-- citação de rastro: trecho `SIGLA:LINHA` ou `SIGLA:A-B` (podendo vir seguido de um
-  parêntese) seguido de travessão e de citação literal entre aspas “...” ou "...";
-  o trecho citado precisa aparecer dentro das linhas informadas do rastro.
+- citação de rastro, duas formas, sempre com o texto literal entre aspas “...” ou "..."
+  depois de um travessão:
+    1. `SIGLA:LINHA` ou `SIGLA:A-B`, siglas A1, A2, E1, S1, S2, D1 e P1;
+    2. `caminho/do/rastro.md:LINHA` ou `caminho/do/rastro.md:A-B`.
+  O trecho citado precisa aparecer dentro das linhas informadas do rastro.
 
 Sai com código 0 se nada falhar, 1 se algum problema for encontrado e 2 sem argumentos.
 """
@@ -35,10 +37,10 @@ RASTROS = {
 }
 HASH_RE = re.compile(r"(?<![0-9A-Za-z_])([0-9a-f]{7})(?![0-9A-Za-z_])")
 PATH_RE = re.compile(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+")
-CITACAO_RE = re.compile(
-    r"\b({0}):(\d+)(?:-(\d+))?\s*(?:\([^)\n]*\))?\s*[—–-]\s*[“\"](.+?)[”\"](?!\w)".format(
-        "|".join(RASTROS)
-    )
+POS_CIT = r":(\d+)(?:-(\d+))?\s*(?:\([^)\n]*\))?\s*[—–-]\s*[“\"](.+?)[”\"](?!\w)"
+CITACAO_SIGLA_RE = re.compile(r"(?<![A-Za-z0-9_])({0}){1}".format("|".join(RASTROS), POS_CIT))
+CITACAO_CAMINHO_RE = re.compile(
+    r"`((?:contexto|docs)/[A-Za-z0-9_./-]+\.md):(\d+)(?:-(\d+))?`\s*(?:\([^)\n]*\))?\s*[—–-]\s*[“\"](.+?)[”\"](?!\w)"
 )
 
 
@@ -63,11 +65,29 @@ def normalizar(texto):
     return re.sub(r"\s+", " ", texto).strip()
 
 
+def linhas_do_rastro(caminho, cache):
+    if caminho not in cache:
+        cache[caminho] = open(caminho, encoding="utf-8").read().split("\n")
+    return cache[caminho]
+
+
 def main(arquivos):
     cabecas = cabecas_do_repo()
     problemas, avisos = [], []
     totais = {"hash": set(), "caminho": set(), "citacao": 0}
     cache = {}
+
+    def confere(caminho, a, b, cita, arq):
+        totais["citacao"] += 1
+        linhas = linhas_do_rastro(caminho, cache)
+        ini, fim = int(a), int(b or a)
+        trecho = normalizar(" ".join(linhas[ini - 1 : fim]))
+        if normalizar(cita) not in trecho:
+            problemas.append(
+                "%s: citação não encontrada em %s:%s: %r"
+                % (arq, caminho, a if not b else a + "-" + b, cita)
+            )
+
     for arq in arquivos:
         texto = open(arq, encoding="utf-8").read()
         for h in sorted(set(HASH_RE.findall(texto))):
@@ -91,16 +111,13 @@ def main(arquivos):
                     avisos.append("%s: entrega ainda inexistente no disco: %s" % (arq, token))
             elif not caminho_existe(token):
                 problemas.append("%s: caminho inexistente no HEAD e na main: %s" % (arq, token))
-        for sigla, a, b, cita in CITACAO_RE.findall(texto):
-            totais["citacao"] += 1
-            if sigla not in cache:
-                cache[sigla] = open(RASTROS[sigla], encoding="utf-8").read().split("\n")
-            ini, fim = int(a), int(b or a)
-            trecho = normalizar(" ".join(cache[sigla][ini - 1 : fim]))
-            if normalizar(cita) not in trecho:
-                problemas.append(
-                    "%s: citação não encontrada em %s:%s: %r" % (arq, sigla, a if not b else a + "-" + b, cita)
-                )
+        for sigla, a, b, cita in CITACAO_SIGLA_RE.findall(texto):
+            confere(RASTROS[sigla], a, b, cita, arq)
+        for caminho, a, b, cita in CITACAO_CAMINHO_RE.findall(texto):
+            if not os.path.isfile(caminho):
+                problemas.append("%s: rastro inexistente: %s" % (arq, caminho))
+                continue
+            confere(caminho, a, b, cita, arq)
     print(
         "hashes distintos: %d | caminhos distintos: %d | citações de rastro conferidas: %d"
         % (len(totais["hash"]), len(totais["caminho"]), totais["citacao"])
