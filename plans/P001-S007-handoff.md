@@ -8,7 +8,7 @@
 |----------|--------------------------|----------------------------------------|
 | Failures and open issues | `bash plans/tools/verificar_entrega.sh tudo` e `bash ~/.claude/skills/reentry/scripts/check_plans_consistency.sh .` em 2026-12-08 | 0 falha nos dois, no commit `49cd75c`. |
 | Failures and open issues | `git status --short` | Árvore limpa; branch `reentry/P001` na mesma revisão do `fork/reentry/P001`. |
-| Unknown, unverified, or pending | Pergunta aberta ao dono | Perguntei "Y = executa tudo inclusive o push para a `main`; P = executa e para antes do push". A resposta foi "handoff". **Não há autorização de push.** |
+| Unknown, unverified, or pending | Pergunta aberta ao dono | Perguntei "Y = executa tudo inclusive o push para a `main`; P = executa e para antes do push". A primeira resposta foi "handoff"; depois, em 2026-12-08, o dono respondeu **"Y"**: há autorização para executar a S007 inteira, inclusive o push. |
 | Unknown, unverified, or pending | Diagramas C4 (render em `/tmp/c4out`, apagado na próxima limpeza) | Compilam e renderizam sem erro, mas ninguém viu as imagens: o modelo da sessão não lê imagem. Quem puder deve olhar. |
 | Unknown, unverified, or pending | Mermaid de `docs/adrs/README.md` | Sintaxe básica conferida e 17 setas iguais aos 17 pares dos metadados; não foi visto renderizado no GitHub. |
 | Unknown, unverified, or pending | `mas-validate` sobre ADRs | PASS sem P0 veio do texto anterior às 8 correções de P2; não foi repetido. A S007 roda sobre a entrega inteira. |
@@ -65,11 +65,11 @@ A S007 é a última sessão e não começou. Ela reescreve o `README.md` da raiz
 - **Y**: executar tudo, inclusive o push para a `main` do fork.
 - **P**: executar o README e a revisão, e parar de novo antes do push.
 
-Enquanto o dono não responder, vale **P**: nada vai para a `main` sem autorização expressa.
+O dono respondeu **Y** em 2026-12-08: a S007 roda inteira, inclusive o push para a `main` do fork.
 
 ## Unblock Conditions
 
-1. O dono responde Y ou P. Sem resposta, o push não acontece.
+1. O dono respondeu Y (2026-12-08). Atendido.
 2. `git rev-parse --abbrev-ref HEAD` responde `reentry/P001` e `git status --short` é vazio.
 3. `bash plans/tools/verificar_entrega.sh tudo` e o checador de consistência terminam com código 0.
 4. `git merge-base --is-ancestor 683762f fork/main` termina com código 0, depois de `git fetch fork`.

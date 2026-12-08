@@ -341,6 +341,56 @@ def c4():
             checa(r.returncode == 0, "java -jar plantuml.jar -checkonly docs/c4/*.puml", (r.stderr or r.stdout)[-400:])
 
 
+def links():
+    """Todo link relativo das quatro superfícies de entrega aponta para um arquivo que existe."""
+    arquivos = ["README.md", "docs/HLD.md", "docs/adrs/README.md"] + sorted(glob.glob("docs/adrs/ADR-*.md"))
+    quebrados = []
+    for arq in arquivos:
+        if not os.path.isfile(arq):
+            continue
+        base = os.path.dirname(arq)
+        for alvo in re.findall(r"\]\(([^)]+)\)", ler(arq)):
+            alvo = alvo.split("#")[0].strip()
+            if not alvo or re.match(r"^[a-z]+://|^mailto:", alvo):
+                continue
+            if not os.path.exists(os.path.normpath(os.path.join(base, alvo))):
+                quebrados.append("%s -> %s" % (arq, alvo))
+    checa(not quebrados, "todo link relativo das entregas aponta para arquivo existente", "; ".join(quebrados[:5]))
+
+
+def readme():
+    caminho = "README.md"
+    checa(os.path.isfile(caminho), "README.md da raiz existe")
+    if not os.path.isfile(caminho):
+        return
+    t = ler(caminho)
+    checa("## Ferramentas de IA e o papel de cada uma" in t, "README lista as ferramentas e o papel de cada uma")
+    checa("## A ordem da investigação" in t, "README descreve como o trabalho foi organizado")
+    checa("## Onde está cada parte e a ordem de leitura" in t, "README traz o mapa da entrega e a ordem de leitura")
+    m = re.search(r"^## Prompts\n(.*?)(?=^## )", t, re.S | re.M)
+    checa(bool(m), "README tem a seção de prompts")
+    if m:
+        blocos = re.findall(r"```text\n(.*?)\n```", m.group(1), re.S)
+        checa(len(blocos) >= 2, "README mostra pelo menos 2 prompts em blocos de código", str(len(blocos)))
+        fontes = [ler(f) for f in ("plans/state_prompt_verificador_cego.md", "plans/state_prompt_passe_subq.md") if os.path.isfile(f)]
+        if fontes:
+            for i, b in enumerate(blocos, 1):
+                partes = [x for x in re.split(r"^\[\.\.\..*\.\.\.\]$", b, flags=re.M) if x.strip()]
+                ok = all(any(x.strip() in f for f in fontes) for x in partes)
+                checa(ok, "prompt %d do README é cópia exata de trecho guardado em plans/" % i)
+        else:
+            print("AVISO: prompts sem cópia em plans/ nesta árvore; conferência de verbatim pulada")
+    e = re.search(r"^## Erros da IA que eu peguei\n(.*?)(?=^## )", t, re.S | re.M)
+    checa(bool(e), "README tem a seção de erros da IA")
+    if e:
+        itens = re.findall(r"^\d+\. ", e.group(1), re.M)
+        checa(len(itens) >= 2, "README descreve pelo menos 2 erros da IA", str(len(itens)))
+        checa(
+            e.group(1).count("**Evidência:**") >= 2 and e.group(1).count("**Correção:**") >= 2,
+            "cada erro descrito traz a evidência e a correção",
+        )
+
+
 def janelas():
     saida = {}
     caminho = "plans/tools/janelas.tsv"
@@ -363,6 +413,10 @@ def main(modo):
         hld()
     if modo in ("c4", "tudo"):
         c4()
+    if modo in ("readme", "tudo"):
+        readme()
+    if modo in ("links", "tudo"):
+        links()
     print("falhas: %d" % len(falhas))
     return 1 if falhas else 0
 
