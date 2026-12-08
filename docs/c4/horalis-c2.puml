@@ -1,0 +1,40 @@
+@startuml horalis-c2
+!include <C4/C4_Container.puml>
+LAYOUT_WITH_LEGEND()
+title Horalis: containers (C2)
+
+Person(equipe, "Equipe da clínica")
+
+System_Boundary(horalis, "Horalis") {
+  Container(balanceador, "Balanceador", "AWS ELB", "Infraestrutura da AWS: termina o HTTPS e distribui os pedidos entre as instâncias da aplicação")
+  Container(nginx, "Servidor web", "Nginx", "Serve os arquivos estáticos e repassa o PHP para a aplicação")
+  Container(app, "Aplicação web", "PHP 8.2 com Laravel 10, PHP-FPM", "Painel em Blade e API REST /api/v1")
+  Container(worker, "Worker de filas", "PHP 8.2, queue:work", "Processa as filas notificacoes e default; envia os lembretes")
+  Container(scheduler, "Agendador", "PHP 8.2, schedule:work", "Roda lembretes:enfileirar a cada 10 minutos")
+  ContainerDb(postgres, "Banco de dados", "PostgreSQL 16", "Dados de todas as clínicas, em um schema com tenant_id")
+  ContainerDb(redis, "Redis", "Redis 7.2", "Fila, cache e sessões")
+  ContainerDb(s3, "Armazenamento de objetos", "S3", "Anexos dos agendamentos")
+}
+
+System_Ext(appPaciente, "App do paciente")
+System_Ext(whatsapp, "WhatsApp Cloud API (Meta)")
+System_Ext(twilio, "Twilio")
+System_Ext(sentry, "Sentry")
+
+Rel(equipe, balanceador, "Usa o painel", "HTTPS")
+Rel(equipe, s3, "Baixa anexo", "HTTPS, URL temporária de 10 minutos")
+Rel(appPaciente, balanceador, "Chama a API", "HTTPS, JSON, token Bearer")
+Rel(balanceador, nginx, "Repassa o pedido", "HTTP")
+Rel(nginx, app, "Executa o PHP", "FastCGI, TCP 9000")
+Rel(app, postgres, "Lê e grava", "SQL via PDO pgsql, TCP 5432")
+Rel(app, redis, "Sessão e cache", "RESP via predis, TCP 6379")
+Rel(app, s3, "Grava anexo e gera URL", "HTTPS, API S3")
+Rel(app, sentry, "Reporta erros", "HTTPS")
+Rel(scheduler, postgres, "Seleciona agendamentos", "SQL via PDO pgsql, TCP 5432")
+Rel(scheduler, redis, "Enfileira o job e grava a trava", "RESP via predis, TCP 6379")
+Rel(worker, redis, "Consome a fila", "RESP via predis, TCP 6379")
+Rel(worker, postgres, "Lê e marca o envio", "SQL via PDO pgsql, TCP 5432")
+Rel(worker, whatsapp, "Envia lembrete", "HTTPS, Graph API")
+Rel(worker, twilio, "Envia SMS", "HTTPS, autenticação básica")
+Rel(worker, sentry, "Reporta erros", "HTTPS")
+@enduml
